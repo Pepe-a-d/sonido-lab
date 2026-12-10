@@ -1,0 +1,46 @@
+{
+  "nombre": "golpe",
+  "capas": [
+    {
+      "onda": "ruido",
+      "freq": 9000,
+      "volumen": 0.7,
+      "env": {
+        "a": 0.001,
+        "d": 0.07,
+        "s": 0,
+        "r": 0.02
+      },
+      "filtro": {
+        "tipo": "paso_bajo",
+        "corte": 5000,
+        "corte_fin": 800
+      }
+    },
+    {
+      "onda": "seno",
+      "freq": 180,
+      "freq_fin": 55,
+      "desliz": 0.12,
+      "distorsion": 0.3,
+      "env": {
+        "a": 0.001,
+        "d": 0.14,
+        "s": 0,
+        "r": 0.03
+      }
+    },
+    {
+      "onda": "triangulo",
+      "freq": 420,
+      "freq_fin": 120,
+      "volumen": 0.4,
+      "env": {
+        "a": 0.0005,
+        "d": 0.03,
+        "s": 0,
+        "r": 0.01
+      }
+    }
+  ]
+}

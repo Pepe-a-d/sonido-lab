@@ -1,0 +1,23 @@
+{
+  "nombre": "salto",
+  "capas": [
+    {
+      "onda": "pulso",
+      "ciclo": 0.35,
+      "freq": 260,
+      "freq_fin": 620,
+      "desliz": 0.16,
+      "env": {
+        "a": 0.003,
+        "d": 0.06,
+        "s": 0.55,
+        "h": 0.04,
+        "r": 0.12
+      },
+      "filtro": {
+        "tipo": "paso_bajo",
+        "corte": 4500
+      }
+    }
+  ]
+}

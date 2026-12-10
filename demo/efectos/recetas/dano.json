@@ -1,0 +1,36 @@
+{
+  "nombre": "dano",
+  "capas": [
+    {
+      "onda": "cuadrada",
+      "freq": 420,
+      "freq_fin": 110,
+      "curva": "lineal",
+      "desliz": 0.25,
+      "decimar": 3,
+      "distorsion": 0.3,
+      "tremolo": {
+        "prof": 0.6,
+        "vel": 30
+      },
+      "env": {
+        "a": 0.001,
+        "d": 0.1,
+        "s": 0.5,
+        "h": 0.05,
+        "r": 0.12
+      }
+    },
+    {
+      "onda": "ruido",
+      "freq": 4000,
+      "volumen": 0.35,
+      "env": {
+        "a": 0.001,
+        "d": 0.06,
+        "s": 0,
+        "r": 0.02
+      }
+    }
+  ]
+}

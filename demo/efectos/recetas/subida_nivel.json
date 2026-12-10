@@ -1,0 +1,67 @@
+{
+  "nombre": "subida_nivel",
+  "capas": [
+    {
+      "onda": "cuadrada",
+      "freq": 523.25,
+      "volumen": 0.8,
+      "arpegio": {
+        "notas": [
+          0,
+          4,
+          7,
+          12,
+          16,
+          19,
+          24
+        ],
+        "paso": 0.065
+      },
+      "vibrato": {
+        "prof": 0.25,
+        "vel": 7,
+        "retardo": 0.45
+      },
+      "env": {
+        "a": 0.003,
+        "d": 0.05,
+        "s": 0.7,
+        "h": 0.42,
+        "r": 0.35
+      },
+      "filtro": {
+        "tipo": "paso_bajo",
+        "corte": 7000
+      }
+    },
+    {
+      "onda": "triangulo",
+      "freq": 261.63,
+      "volumen": 0.6,
+      "arpegio": {
+        "notas": [
+          0,
+          4,
+          7,
+          12,
+          16,
+          19,
+          24
+        ],
+        "paso": 0.065
+      },
+      "env": {
+        "a": 0.003,
+        "d": 0.05,
+        "s": 0.7,
+        "h": 0.42,
+        "r": 0.35
+      }
+    }
+  ],
+  "eco": {
+    "retardo": 0.12,
+    "feedback": 0.35,
+    "mezcla": 0.3
+  }
+}

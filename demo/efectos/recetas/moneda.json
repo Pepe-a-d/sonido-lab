@@ -1,0 +1,31 @@
+{
+  "nombre": "moneda",
+  "capas": [
+    {
+      "onda": "cuadrada",
+      "freq": 988,
+      "saltos": [
+        [
+          0.075,
+          1319
+        ]
+      ],
+      "env": {
+        "a": 0.002,
+        "d": 0.03,
+        "s": 0.7,
+        "h": 0.1,
+        "r": 0.22
+      },
+      "filtro": {
+        "tipo": "paso_bajo",
+        "corte": 6000
+      }
+    }
+  ],
+  "eco": {
+    "retardo": 0.09,
+    "feedback": 0.25,
+    "mezcla": 0.2
+  }
+}

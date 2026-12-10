@@ -1,0 +1,26 @@
+{
+  "nombre": "menu_aceptar",
+  "capas": [
+    {
+      "onda": "cuadrada",
+      "freq": 660,
+      "saltos": [
+        [
+          0.06,
+          990
+        ]
+      ],
+      "env": {
+        "a": 0.001,
+        "d": 0.02,
+        "s": 0.7,
+        "h": 0.08,
+        "r": 0.1
+      },
+      "filtro": {
+        "tipo": "paso_bajo",
+        "corte": 6000
+      }
+    }
+  ]
+}

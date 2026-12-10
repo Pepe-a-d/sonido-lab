@@ -1,0 +1,43 @@
+{
+  "nombre": "explosion",
+  "capas": [
+    {
+      "onda": "ruido",
+      "freq": 2400,
+      "freq_fin": 90,
+      "desliz": 0.9,
+      "env": {
+        "a": 0.004,
+        "d": 0.25,
+        "s": 0.35,
+        "h": 0.1,
+        "r": 0.9,
+        "curva": 2.5
+      },
+      "filtro": {
+        "tipo": "paso_bajo",
+        "corte": 5000,
+        "corte_fin": 250,
+        "q": 0.8
+      }
+    },
+    {
+      "onda": "seno",
+      "freq": 70,
+      "freq_fin": 32,
+      "volumen": 0.9,
+      "distorsion": 0.4,
+      "env": {
+        "a": 0.003,
+        "d": 0.5,
+        "s": 0,
+        "r": 0.3
+      }
+    }
+  ],
+  "eco": {
+    "retardo": 0.11,
+    "feedback": 0.3,
+    "mezcla": 0.25
+  }
+}

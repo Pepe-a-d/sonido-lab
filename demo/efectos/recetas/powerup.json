@@ -1,0 +1,43 @@
+{
+  "nombre": "powerup",
+  "capas": [
+    {
+      "onda": "triangulo",
+      "freq": 220,
+      "freq_fin": 880,
+      "curva": "lineal",
+      "desliz": 0.5,
+      "vibrato": {
+        "prof": 0.8,
+        "vel": 16
+      },
+      "env": {
+        "a": 0.01,
+        "d": 0.05,
+        "s": 0.8,
+        "h": 0.45,
+        "r": 0.15
+      }
+    },
+    {
+      "onda": "pulso",
+      "ciclo": 0.25,
+      "freq": 440,
+      "freq_fin": 1760,
+      "curva": "lineal",
+      "desliz": 0.5,
+      "volumen": 0.3,
+      "vibrato": {
+        "prof": 0.8,
+        "vel": 16
+      },
+      "env": {
+        "a": 0.01,
+        "d": 0.05,
+        "s": 0.8,
+        "h": 0.45,
+        "r": 0.15
+      }
+    }
+  ]
+}

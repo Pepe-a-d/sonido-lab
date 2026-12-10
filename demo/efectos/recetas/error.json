@@ -1,0 +1,45 @@
+{
+  "nombre": "error",
+  "capas": [
+    {
+      "onda": "sierra",
+      "freq": 160,
+      "volumen": 0.8,
+      "repetir": {
+        "veces": 2,
+        "cada": 0.14
+      },
+      "env": {
+        "a": 0.002,
+        "d": 0.02,
+        "s": 0.8,
+        "h": 0.08,
+        "r": 0.03
+      },
+      "filtro": {
+        "tipo": "paso_bajo",
+        "corte": 1800
+      }
+    },
+    {
+      "onda": "cuadrada",
+      "freq": 120,
+      "volumen": 0.5,
+      "repetir": {
+        "veces": 2,
+        "cada": 0.14
+      },
+      "env": {
+        "a": 0.002,
+        "d": 0.02,
+        "s": 0.8,
+        "h": 0.08,
+        "r": 0.03
+      },
+      "filtro": {
+        "tipo": "paso_bajo",
+        "corte": 1800
+      }
+    }
+  ]
+}

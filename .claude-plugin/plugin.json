@@ -1,0 +1,9 @@
+{
+  "name": "sonido-claude",
+  "version": "1.0.0",
+  "description": "Efectos de sonido y música como archivos de audio, gratis y sin MCP: síntesis por código, partitura MIDI renderizada con FluidSynth (o en modo chip de 8 bits) y revisión con ffmpeg y espectrogramas, porque Claude no oye.",
+  "author": { "name": "Pepe-a-d" },
+  "repository": "https://github.com/Pepe-a-d/sonido-claude",
+  "license": "MIT",
+  "keywords": ["audio", "sonido", "efectos", "sfx", "musica", "midi", "fluidsynth", "chiptune", "ffmpeg", "juegos"]
+}

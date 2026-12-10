@@ -1,0 +1,32 @@
+{
+  "nombre": "clic",
+  "capas": [
+    {
+      "onda": "seno",
+      "freq": 2200,
+      "freq_fin": 1400,
+      "desliz": 0.025,
+      "volumen": 0.8,
+      "env": {
+        "a": 0.0005,
+        "d": 0.02,
+        "s": 0,
+        "r": 0.01
+      }
+    },
+    {
+      "onda": "ruido",
+      "volumen": 0.35,
+      "env": {
+        "a": 0.0002,
+        "d": 0.006,
+        "s": 0,
+        "r": 0.004
+      },
+      "filtro": {
+        "tipo": "paso_alto",
+        "corte": 3000
+      }
+    }
+  ]
+}

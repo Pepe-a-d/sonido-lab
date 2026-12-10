@@ -1,0 +1,13 @@
+{
+  "name": "sonido-claude",
+  "owner": { "name": "Pepe-a-d" },
+  "description": "Skill de sonido para Claude Code: efectos y música como archivos, gratis y sin MCP.",
+  "plugins": [
+    {
+      "name": "sonido-claude",
+      "source": "./",
+      "description": "Efectos de sonido por código y música en MIDI (FluidSynth o chip), con revisión por espectrograma y página para escuchar y comentar.",
+      "version": "1.0.0"
+    }
+  ]
+}

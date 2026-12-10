@@ -1,0 +1,6 @@
+* text=auto
+*.mp3 binary
+*.ogg binary
+*.png binary
+*.mid binary
+*.wav binary

@@ -1,0 +1,39 @@
+{
+  "nombre": "cancion-demo",
+  "midi": "cancion-demo.mid",
+  "segundos": 30.0,
+  "secciones": [
+    {
+      "seccion": "intro",
+      "inicio_s": 0.0,
+      "compases": 2.0
+    },
+    {
+      "seccion": "A",
+      "inicio_s": 3.75,
+      "compases": 4.0
+    },
+    {
+      "seccion": "B",
+      "inicio_s": 11.25,
+      "compases": 4.0
+    },
+    {
+      "seccion": "A",
+      "inicio_s": 18.75,
+      "compases": 4.0
+    },
+    {
+      "seccion": "final",
+      "inicio_s": 26.25,
+      "compases": 2.0
+    }
+  ],
+  "avisos": [],
+  "bucle": false,
+  "modo": "fluidsynth",
+  "archivos": [
+    "cancion-demo.wav",
+    "cancion-demo.mp3"
+  ]
+}

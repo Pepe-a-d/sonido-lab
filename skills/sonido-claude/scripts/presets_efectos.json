@@ -1,0 +1,248 @@
+{
+  "efectos": [
+    {
+      "nombre": "salto",
+      "descripcion": "Salto de plataformas: pulso que sube rápido de tono",
+      "capas": [
+        {"onda": "pulso", "ciclo": 0.35, "freq": 260, "freq_fin": 620, "desliz": 0.16,
+         "env": {"a": 0.003, "d": 0.06, "s": 0.55, "h": 0.04, "r": 0.12},
+         "filtro": {"tipo": "paso_bajo", "corte": 4500}}
+      ]
+    },
+    {
+      "nombre": "moneda",
+      "descripcion": "Recoger moneda: dos notas agudas (si-mi) con cola",
+      "capas": [
+        {"onda": "cuadrada", "freq": 988, "saltos": [[0.075, 1319]],
+         "env": {"a": 0.002, "d": 0.03, "s": 0.7, "h": 0.1, "r": 0.22},
+         "filtro": {"tipo": "paso_bajo", "corte": 6000}}
+      ],
+      "eco": {"retardo": 0.09, "feedback": 0.25, "mezcla": 0.2}
+    },
+    {
+      "nombre": "golpe",
+      "descripcion": "Puñetazo o impacto: chasquido de ruido y cuerpo grave",
+      "capas": [
+        {"onda": "ruido", "freq": 9000, "volumen": 0.7,
+         "env": {"a": 0.001, "d": 0.07, "s": 0, "r": 0.02},
+         "filtro": {"tipo": "paso_bajo", "corte": 5000, "corte_fin": 800}},
+        {"onda": "seno", "freq": 180, "freq_fin": 55, "desliz": 0.12, "distorsion": 0.3,
+         "env": {"a": 0.001, "d": 0.14, "s": 0, "r": 0.03}},
+        {"onda": "triangulo", "freq": 420, "freq_fin": 120, "volumen": 0.4,
+         "env": {"a": 0.0005, "d": 0.03, "s": 0, "r": 0.01}}
+      ]
+    },
+    {
+      "nombre": "explosion",
+      "descripcion": "Explosión: ruido que se oscurece y retumbo grave",
+      "capas": [
+        {"onda": "ruido", "freq": 2400, "freq_fin": 90, "desliz": 0.9,
+         "env": {"a": 0.004, "d": 0.25, "s": 0.35, "h": 0.1, "r": 0.9, "curva": 2.5},
+         "filtro": {"tipo": "paso_bajo", "corte": 5000, "corte_fin": 250, "q": 0.8}},
+        {"onda": "seno", "freq": 70, "freq_fin": 32, "volumen": 0.9, "distorsion": 0.4,
+         "env": {"a": 0.003, "d": 0.5, "s": 0, "r": 0.3}}
+      ],
+      "eco": {"retardo": 0.11, "feedback": 0.3, "mezcla": 0.25}
+    },
+    {
+      "nombre": "clic",
+      "descripcion": "Clic de interfaz: muy corto y limpio",
+      "capas": [
+        {"onda": "seno", "freq": 2200, "freq_fin": 1400, "desliz": 0.025, "volumen": 0.8,
+         "env": {"a": 0.0005, "d": 0.02, "s": 0, "r": 0.01}},
+        {"onda": "ruido", "volumen": 0.35,
+         "env": {"a": 0.0002, "d": 0.006, "s": 0, "r": 0.004},
+         "filtro": {"tipo": "paso_alto", "corte": 3000}}
+      ]
+    },
+    {
+      "nombre": "subida_nivel",
+      "descripcion": "Subida de nivel: arpegio mayor ascendente con vibrato y eco",
+      "capas": [
+        {"onda": "cuadrada", "freq": 523.25, "volumen": 0.8,
+         "arpegio": {"notas": [0, 4, 7, 12, 16, 19, 24], "paso": 0.065},
+         "vibrato": {"prof": 0.25, "vel": 7, "retardo": 0.45},
+         "env": {"a": 0.003, "d": 0.05, "s": 0.7, "h": 0.42, "r": 0.35},
+         "filtro": {"tipo": "paso_bajo", "corte": 7000}},
+        {"onda": "triangulo", "freq": 261.63, "volumen": 0.6,
+         "arpegio": {"notas": [0, 4, 7, 12, 16, 19, 24], "paso": 0.065},
+         "env": {"a": 0.003, "d": 0.05, "s": 0.7, "h": 0.42, "r": 0.35}}
+      ],
+      "eco": {"retardo": 0.12, "feedback": 0.35, "mezcla": 0.3}
+    },
+    {
+      "nombre": "laser",
+      "descripcion": "Disparo láser: sierra que cae rápido",
+      "capas": [
+        {"onda": "sierra", "freq": 1800, "freq_fin": 180, "desliz": 0.22, "volumen": 0.8,
+         "env": {"a": 0.001, "d": 0.05, "s": 0.6, "h": 0.08, "r": 0.1},
+         "filtro": {"tipo": "paso_bajo", "corte": 6000, "corte_fin": 1200}},
+        {"onda": "pulso", "ciclo": 0.25, "freq": 2700, "freq_fin": 270, "desliz": 0.22, "volumen": 0.3,
+         "env": {"a": 0.001, "d": 0.05, "s": 0.6, "h": 0.08, "r": 0.1}}
+      ]
+    },
+    {
+      "nombre": "disparo",
+      "descripcion": "Disparo seco: ráfaga de ruido con pegada grave",
+      "capas": [
+        {"onda": "ruido", "freq": 6000, "freq_fin": 600, "desliz": 0.2,
+         "env": {"a": 0.0005, "d": 0.08, "s": 0.2, "r": 0.15},
+         "filtro": {"tipo": "paso_bajo", "corte": 8000, "corte_fin": 700}},
+        {"onda": "seno", "freq": 300, "freq_fin": 60, "desliz": 0.08, "volumen": 0.8,
+         "env": {"a": 0.0005, "d": 0.08, "s": 0, "r": 0.02}}
+      ]
+    },
+    {
+      "nombre": "dano",
+      "descripcion": "Recibir daño: tono que cae con temblor y textura sucia",
+      "capas": [
+        {"onda": "cuadrada", "freq": 420, "freq_fin": 110, "curva": "lineal", "desliz": 0.25,
+         "decimar": 3, "distorsion": 0.3,
+         "tremolo": {"prof": 0.6, "vel": 30},
+         "env": {"a": 0.001, "d": 0.1, "s": 0.5, "h": 0.05, "r": 0.12}},
+        {"onda": "ruido", "freq": 4000, "volumen": 0.35,
+         "env": {"a": 0.001, "d": 0.06, "s": 0, "r": 0.02}}
+      ]
+    },
+    {
+      "nombre": "powerup",
+      "descripcion": "Power-up: subida larga con vibrato rápido",
+      "capas": [
+        {"onda": "triangulo", "freq": 220, "freq_fin": 880, "curva": "lineal", "desliz": 0.5,
+         "vibrato": {"prof": 0.8, "vel": 16},
+         "env": {"a": 0.01, "d": 0.05, "s": 0.8, "h": 0.45, "r": 0.15}},
+        {"onda": "pulso", "ciclo": 0.25, "freq": 440, "freq_fin": 1760, "curva": "lineal", "desliz": 0.5, "volumen": 0.3,
+         "vibrato": {"prof": 0.8, "vel": 16},
+         "env": {"a": 0.01, "d": 0.05, "s": 0.8, "h": 0.45, "r": 0.15}}
+      ]
+    },
+    {
+      "nombre": "menu_mover",
+      "descripcion": "Mover el cursor del menú: blip corto",
+      "capas": [
+        {"onda": "cuadrada", "freq": 880, "volumen": 0.7,
+         "env": {"a": 0.001, "d": 0.02, "s": 0.5, "h": 0.02, "r": 0.03},
+         "filtro": {"tipo": "paso_bajo", "corte": 5000}}
+      ]
+    },
+    {
+      "nombre": "menu_aceptar",
+      "descripcion": "Aceptar en el menú: dos notas que suben",
+      "capas": [
+        {"onda": "cuadrada", "freq": 660, "saltos": [[0.06, 990]],
+         "env": {"a": 0.001, "d": 0.02, "s": 0.7, "h": 0.08, "r": 0.1},
+         "filtro": {"tipo": "paso_bajo", "corte": 6000}}
+      ]
+    },
+    {
+      "nombre": "error",
+      "descripcion": "Error o acción no permitida: doble zumbido grave",
+      "capas": [
+        {"onda": "sierra", "freq": 160, "volumen": 0.8,
+         "repetir": {"veces": 2, "cada": 0.14},
+         "env": {"a": 0.002, "d": 0.02, "s": 0.8, "h": 0.08, "r": 0.03},
+         "filtro": {"tipo": "paso_bajo", "corte": 1800}},
+        {"onda": "cuadrada", "freq": 120, "volumen": 0.5,
+         "repetir": {"veces": 2, "cada": 0.14},
+         "env": {"a": 0.002, "d": 0.02, "s": 0.8, "h": 0.08, "r": 0.03},
+         "filtro": {"tipo": "paso_bajo", "corte": 1800}}
+      ]
+    },
+    {
+      "nombre": "paso",
+      "descripcion": "Paso sobre suelo: golpe sordo y corto",
+      "capas": [
+        {"onda": "ruido", "freq": 3500,
+         "env": {"a": 0.001, "d": 0.05, "s": 0, "r": 0.02},
+         "filtro": {"tipo": "paso_bajo", "corte": 900, "q": 0.7}},
+        {"onda": "seno", "freq": 120, "freq_fin": 70, "volumen": 0.6,
+         "env": {"a": 0.001, "d": 0.04, "s": 0, "r": 0.01}}
+      ],
+      "variaciones": 1
+    },
+    {
+      "nombre": "derrota",
+      "descripcion": "Game over: melodía corta que baja",
+      "capas": [
+        {"onda": "cuadrada", "freq": 392, "volumen": 0.8,
+         "arpegio": {"notas": [0, -2, -4, -5, -7, -12], "paso": 0.12},
+         "vibrato": {"prof": 0.3, "vel": 6, "retardo": 0.62},
+         "env": {"a": 0.003, "d": 0.05, "s": 0.7, "h": 0.8, "r": 0.4},
+         "filtro": {"tipo": "paso_bajo", "corte": 4000}},
+        {"onda": "triangulo", "freq": 196, "volumen": 0.6,
+         "arpegio": {"notas": [0, -2, -4, -5, -7, -12], "paso": 0.12},
+         "env": {"a": 0.003, "d": 0.05, "s": 0.7, "h": 0.8, "r": 0.4}}
+      ]
+    },
+    {
+      "nombre": "campana",
+      "descripcion": "Notificación tipo campanita: parciales inarmónicos con caída larga",
+      "capas": [
+        {"onda": "seno", "freq": 1568, "env": {"a": 0.001, "d": 1.2, "s": 0, "r": 0.1, "curva": 3}},
+        {"onda": "seno", "freq": 4328, "volumen": 0.35, "env": {"a": 0.001, "d": 0.5, "s": 0, "r": 0.05, "curva": 3}},
+        {"onda": "seno", "freq": 8467, "volumen": 0.15, "env": {"a": 0.001, "d": 0.2, "s": 0, "r": 0.02, "curva": 3}}
+      ]
+    },
+    {
+      "nombre": "bat_bombo",
+      "descripcion": "Batería chip: bombo",
+      "capas": [
+        {"onda": "seno", "freq": 150, "freq_fin": 45, "desliz": 0.12, "distorsion": 0.2,
+         "env": {"a": 0.001, "d": 0.18, "s": 0, "r": 0.05}},
+        {"onda": "triangulo", "freq": 600, "freq_fin": 150, "desliz": 0.01, "volumen": 0.3,
+         "env": {"a": 0.0005, "d": 0.012, "s": 0, "r": 0.005}}
+      ]
+    },
+    {
+      "nombre": "bat_caja",
+      "descripcion": "Batería chip: caja",
+      "capas": [
+        {"onda": "ruido", "env": {"a": 0.001, "d": 0.15, "s": 0, "r": 0.03},
+         "filtro": {"tipo": "paso_alto", "corte": 1200}},
+        {"onda": "triangulo", "freq": 220, "freq_fin": 160, "volumen": 0.5,
+         "env": {"a": 0.001, "d": 0.08, "s": 0, "r": 0.02}}
+      ]
+    },
+    {
+      "nombre": "bat_charles",
+      "descripcion": "Batería chip: charles cerrado",
+      "capas": [
+        {"onda": "ruido", "volumen": 0.6, "env": {"a": 0.0005, "d": 0.04, "s": 0, "r": 0.01},
+         "filtro": {"tipo": "paso_alto", "corte": 7000}}
+      ]
+    },
+    {
+      "nombre": "bat_charles_abierto",
+      "descripcion": "Batería chip: charles abierto",
+      "capas": [
+        {"onda": "ruido", "volumen": 0.6, "env": {"a": 0.001, "d": 0.25, "s": 0, "r": 0.05},
+         "filtro": {"tipo": "paso_alto", "corte": 6500}}
+      ]
+    },
+    {
+      "nombre": "bat_platillo",
+      "descripcion": "Batería chip: platillo",
+      "capas": [
+        {"onda": "ruido", "env": {"a": 0.001, "d": 1.0, "s": 0, "r": 0.1, "curva": 3},
+         "filtro": {"tipo": "paso_alto", "corte": 5000}}
+      ]
+    },
+    {
+      "nombre": "bat_palmas",
+      "descripcion": "Batería chip: palmas",
+      "capas": [
+        {"onda": "ruido", "repetir": {"veces": 3, "cada": 0.012, "atenuar": 0.8},
+         "env": {"a": 0.001, "d": 0.08, "s": 0, "r": 0.02},
+         "filtro": {"tipo": "paso_banda", "corte": 1500, "q": 1.2}}
+      ]
+    },
+    {
+      "nombre": "bat_tom",
+      "descripcion": "Batería chip: tom (el tono se ajusta con 'tono')",
+      "capas": [
+        {"onda": "seno", "freq": 200, "freq_fin": 110, "desliz": 0.2,
+         "env": {"a": 0.001, "d": 0.25, "s": 0, "r": 0.05}}
+      ]
+    }
+  ]
+}

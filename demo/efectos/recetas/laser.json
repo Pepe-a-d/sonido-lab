@@ -1,0 +1,39 @@
+{
+  "nombre": "laser",
+  "capas": [
+    {
+      "onda": "sierra",
+      "freq": 1800,
+      "freq_fin": 180,
+      "desliz": 0.22,
+      "volumen": 0.8,
+      "env": {
+        "a": 0.001,
+        "d": 0.05,
+        "s": 0.6,
+        "h": 0.08,
+        "r": 0.1
+      },
+      "filtro": {
+        "tipo": "paso_bajo",
+        "corte": 6000,
+        "corte_fin": 1200
+      }
+    },
+    {
+      "onda": "pulso",
+      "ciclo": 0.25,
+      "freq": 2700,
+      "freq_fin": 270,
+      "desliz": 0.22,
+      "volumen": 0.3,
+      "env": {
+        "a": 0.001,
+        "d": 0.05,
+        "s": 0.6,
+        "h": 0.08,
+        "r": 0.1
+      }
+    }
+  ]
+}

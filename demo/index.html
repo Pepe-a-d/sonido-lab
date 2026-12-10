@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo de sonido-claude</title>
+<style>
+:root { color-scheme: dark; --fondo:#0f1016; --panel:#191b24; --borde:#2a2d3a; --texto:#e8e9ef; --suave:#9a9db0; --acento:#5ec8ff; --aviso:#ffb454; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--fondo); color:var(--texto); }
+main { max-width:1280px; margin:0 auto; padding:28px 20px 80px; }
+h1 { font-size:26px; margin:0 0 4px; }
+.sub { color:var(--suave); margin:0 0 20px; }
+.barra { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+button { font:inherit; background:var(--panel); color:var(--texto); border:1px solid var(--borde); border-radius:8px; padding:8px 14px; cursor:pointer; }
+button:hover { border-color:var(--acento); }
+section h3 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); margin:26px 0 10px; }
+.rejilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:14px; }
+.tarjeta { background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+.tarjeta.sonando { border-color:var(--acento); box-shadow:0 0 0 1px var(--acento); }
+.tarjeta header { display:flex; align-items:center; gap:10px; }
+.tarjeta h2 { font-size:17px; margin:0; flex:1; }
+.tocar { width:40px; height:40px; border-radius:50%; padding:0; font-size:15px; background:var(--acento); color:#071018; border:none; }
+.etiqueta { font-size:11px; color:#071018; background:#7de0a8; border-radius:5px; padding:1px 7px; }
+kbd { font:12px ui-monospace, monospace; color:var(--suave); border:1px solid var(--borde); border-radius:5px; padding:1px 6px; }
+table { border-collapse:collapse; font-size:13px; }
+th { text-align:left; color:var(--suave); font-weight:500; padding:1px 12px 1px 0; white-space:nowrap; }
+.bandas { display:flex; height:18px; border-radius:5px; overflow:hidden; font-size:10px; }
+.banda { display:flex; align-items:center; justify-content:center; color:#071018; min-width:0; overflow:hidden; }
+.banda:nth-child(1) { background:#7c6cff; } .banda:nth-child(2) { background:#5ec8ff; }
+.banda:nth-child(3) { background:#7de0a8; } .banda:nth-child(4) { background:#ffd36e; }
+.avisos { margin:0; padding-left:18px; color:var(--aviso); font-size:13px; }
+img { width:100%; border-radius:6px; display:block; }
+.nota { font:inherit; font-size:14px; background:var(--fondo); color:var(--texto); border:1px solid var(--borde); border-radius:8px; padding:8px 10px; }
+.leyenda { color:var(--suave); font-size:13px; margin-top:28px; }
+#copiado { color:var(--acento); align-self:center; }
+#texto-copia { width:100%; font:13px ui-monospace, monospace; background:var(--panel); color:var(--texto); border:1px solid var(--acento); border-radius:8px; padding:10px; margin:-8px 0 18px; }
+</style></head>
+<body><main>
+<h1>Demo de sonido-claude</h1>
+<p class="sub">12 efectos hechos con código y una pieza de 30 s compuesta en MIDI: con FluidSynth (GeneralUser GS) y en modo chip de 8 bits.</p>
+<div class="barra">
+  <button id="todos">▶ Escuchar todos</button>
+  <button id="parar">■ Parar</button>
+  <button id="copiar">Copiar comentarios para Claude</button>
+  <span id="copiado" role="status"></span>
+</div>
+<textarea id="texto-copia" hidden rows="5" aria-label="Comentarios para copiar"></textarea>
+<section><h3>efectos</h3><div class="rejilla">
+<article class="tarjeta" data-nombre="campana">
+  <header><button class="tocar" aria-label="Reproducir campana">▶</button>
+    <h2>campana</h2><kbd>1</kbd></header>
+  <audio preload="auto" src="efectos/campana.mp3"></audio>
+  <table><tr><th>Duración</th><td>1.074 s</td></tr><tr><th>Pico</th><td>-1.2 dBFS</td></tr><tr><th>Sonoridad</th><td>-13.6 LUFS</td></tr><tr><th>Tono</th><td>G6 → G6 (estable)</td></tr><tr><th>Brillo</th><td>1607 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:1" title="graves (&lt;250 Hz): 0%">0%</span><span class="banda" style="flex:96" title="medios (250-2k): 96%">96%</span><span class="banda" style="flex:4" title="medios-agudos (2k-6k): 4%">4%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <a href="efectos/revision/campana.png" target="_blank"><img loading="lazy" src="efectos/revision/campana.png" alt="Espectrograma de campana"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="clic">
+  <header><button class="tocar" aria-label="Reproducir clic">▶</button>
+    <h2>clic</h2><kbd>2</kbd></header>
+  <audio preload="auto" src="efectos/clic.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.03 s</td></tr><tr><th>Pico</th><td>-1.4 dBFS</td></tr><tr><th>Sonoridad</th><td>RMS -14.89 dBFS</td></tr><tr><th>Tono</th><td>A#6</td></tr><tr><th>Brillo</th><td>1850 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:1" title="graves (&lt;250 Hz): 0%">0%</span><span class="banda" style="flex:91" title="medios (250-2k): 91%">91%</span><span class="banda" style="flex:9" title="medios-agudos (2k-6k): 9%">9%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <a href="efectos/revision/clic.png" target="_blank"><img loading="lazy" src="efectos/revision/clic.png" alt="Espectrograma de clic"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="dano">
+  <header><button class="tocar" aria-label="Reproducir dano">▶</button>
+    <h2>dano</h2><kbd>3</kbd></header>
+  <audio preload="auto" src="efectos/dano.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.271 s</td></tr><tr><th>Pico</th><td>-2.7 dBFS</td></tr><tr><th>Sonoridad</th><td>RMS -11.23 dBFS</td></tr><tr><th>Tono</th><td>G4 → C3 (baja)</td></tr><tr><th>Brillo</th><td>517 Hz</td></tr><tr><th>Ataque</th><td>10 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:15" title="graves (&lt;250 Hz): 15%">15%</span><span class="banda" style="flex:80" title="medios (250-2k): 80%">80%</span><span class="banda" style="flex:4" title="medios-agudos (2k-6k): 4%">4%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 1%">1%</span></div>
+  
+  <a href="efectos/revision/dano.png" target="_blank"><img loading="lazy" src="efectos/revision/dano.png" alt="Espectrograma de dano"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="error">
+  <header><button class="tocar" aria-label="Reproducir error">▶</button>
+    <h2>error</h2><kbd>4</kbd></header>
+  <audio preload="auto" src="efectos/error.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.272 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>RMS -9.65 dBFS</td></tr><tr><th>Tono</th><td>A#2 → A#2 (estable)</td></tr><tr><th>Brillo</th><td>251 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:75" title="graves (&lt;250 Hz): 75%">75%</span><span class="banda" style="flex:25" title="medios (250-2k): 25%">25%</span><span class="banda" style="flex:1" title="medios-agudos (2k-6k): 0%">0%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <a href="efectos/revision/error.png" target="_blank"><img loading="lazy" src="efectos/revision/error.png" alt="Espectrograma de error"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="explosion">
+  <header><button class="tocar" aria-label="Reproducir explosion">▶</button>
+    <h2>explosion</h2><kbd>5</kbd></header>
+  <audio preload="auto" src="efectos/explosion.mp3"></audio>
+  <table><tr><th>Duración</th><td>1.211 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>-20.0 LUFS</td></tr><tr><th>Tono</th><td>C2 → F2 (sube)</td></tr><tr><th>Brillo</th><td>179 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:80" title="graves (&lt;250 Hz): 80%">80%</span><span class="banda" style="flex:19" title="medios (250-2k): 19%">19%</span><span class="banda" style="flex:1" title="medios-agudos (2k-6k): 1%">1%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <a href="efectos/revision/explosion.png" target="_blank"><img loading="lazy" src="efectos/revision/explosion.png" alt="Espectrograma de explosion"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="golpe">
+  <header><button class="tocar" aria-label="Reproducir golpe">▶</button>
+    <h2>golpe</h2><kbd>6</kbd></header>
+  <audio preload="auto" src="efectos/golpe.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.146 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>RMS -12.64 dBFS</td></tr><tr><th>Tono</th><td>C#3 → B1 (baja)</td></tr><tr><th>Brillo</th><td>127 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:90" title="graves (&lt;250 Hz): 90%">90%</span><span class="banda" style="flex:9" title="medios (250-2k): 9%">9%</span><span class="banda" style="flex:1" title="medios-agudos (2k-6k): 1%">1%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <a href="efectos/revision/golpe.png" target="_blank"><img loading="lazy" src="efectos/revision/golpe.png" alt="Espectrograma de golpe"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="laser">
+  <header><button class="tocar" aria-label="Reproducir laser">▶</button>
+    <h2>laser</h2><kbd>7</kbd></header>
+  <audio preload="auto" src="efectos/laser.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.231 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>RMS -11.77 dBFS</td></tr><tr><th>Tono</th><td>E6 → A#3 (baja)</td></tr><tr><th>Brillo</th><td>1106 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:1" title="graves (&lt;250 Hz): 0%">0%</span><span class="banda" style="flex:84" title="medios (250-2k): 84%">84%</span><span class="banda" style="flex:15" title="medios-agudos (2k-6k): 15%">15%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 1%">1%</span></div>
+  
+  <a href="efectos/revision/laser.png" target="_blank"><img loading="lazy" src="efectos/revision/laser.png" alt="Espectrograma de laser"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="menu_aceptar">
+  <header><button class="tocar" aria-label="Reproducir menu_aceptar">▶</button>
+    <h2>menu_aceptar</h2><kbd>8</kbd></header>
+  <audio preload="auto" src="efectos/menu_aceptar.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.201 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>RMS -7.41 dBFS</td></tr><tr><th>Tono</th><td>E5 → B5 (sube)</td></tr><tr><th>Brillo</th><td>1211 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:1" title="graves (&lt;250 Hz): 0%">0%</span><span class="banda" style="flex:90" title="medios (250-2k): 90%">90%</span><span class="banda" style="flex:9" title="medios-agudos (2k-6k): 9%">9%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <a href="efectos/revision/menu_aceptar.png" target="_blank"><img loading="lazy" src="efectos/revision/menu_aceptar.png" alt="Espectrograma de menu_aceptar"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="moneda">
+  <header><button class="tocar" aria-label="Reproducir moneda">▶</button>
+    <h2>moneda</h2><kbd>9</kbd></header>
+  <audio preload="auto" src="efectos/moneda.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.574 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>-9.3 LUFS</td></tr><tr><th>Tono</th><td>B5 → E6 (sube)</td></tr><tr><th>Brillo</th><td>1520 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:1" title="graves (&lt;250 Hz): 0%">0%</span><span class="banda" style="flex:90" title="medios (250-2k): 90%">90%</span><span class="banda" style="flex:9" title="medios-agudos (2k-6k): 9%">9%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 1%">1%</span></div>
+  
+  <a href="efectos/revision/moneda.png" target="_blank"><img loading="lazy" src="efectos/revision/moneda.png" alt="Espectrograma de moneda"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="powerup">
+  <header><button class="tocar" aria-label="Reproducir powerup">▶</button>
+    <h2>powerup</h2></header>
+  <audio preload="auto" src="efectos/powerup.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.66 s</td></tr><tr><th>Pico</th><td>-1.3 dBFS</td></tr><tr><th>Sonoridad</th><td>-10.4 LUFS</td></tr><tr><th>Tono</th><td>C4 → A5 (sube)</td></tr><tr><th>Brillo</th><td>879 Hz</td></tr><tr><th>Ataque</th><td>10 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:1" title="graves (&lt;250 Hz): 1%">1%</span><span class="banda" style="flex:94" title="medios (250-2k): 94%">94%</span><span class="banda" style="flex:5" title="medios-agudos (2k-6k): 5%">5%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 1%">1%</span></div>
+  
+  <a href="efectos/revision/powerup.png" target="_blank"><img loading="lazy" src="efectos/revision/powerup.png" alt="Espectrograma de powerup"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="salto">
+  <header><button class="tocar" aria-label="Reproducir salto">▶</button>
+    <h2>salto</h2></header>
+  <audio preload="auto" src="efectos/salto.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.223 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>RMS -11.35 dBFS</td></tr><tr><th>Tono</th><td>D#4 → D#5 (sube)</td></tr><tr><th>Brillo</th><td>743 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:1" title="graves (&lt;250 Hz): 0%">0%</span><span class="banda" style="flex:95" title="medios (250-2k): 95%">95%</span><span class="banda" style="flex:5" title="medios-agudos (2k-6k): 5%">5%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <a href="efectos/revision/salto.png" target="_blank"><img loading="lazy" src="efectos/revision/salto.png" alt="Espectrograma de salto"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="subida_nivel">
+  <header><button class="tocar" aria-label="Reproducir subida_nivel">▶</button>
+    <h2>subida_nivel</h2></header>
+  <audio preload="auto" src="efectos/subida_nivel.mp3"></audio>
+  <table><tr><th>Duración</th><td>1.196 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>-9.1 LUFS</td></tr><tr><th>Tono</th><td>C5 → C7 (sube)</td></tr><tr><th>Brillo</th><td>1706 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:1" title="graves (&lt;250 Hz): 0%">0%</span><span class="banda" style="flex:73" title="medios (250-2k): 73%">73%</span><span class="banda" style="flex:25" title="medios-agudos (2k-6k): 25%">25%</span><span class="banda" style="flex:2" title="agudos (&gt;6k): 2%">2%</span></div>
+  
+  <a href="efectos/revision/subida_nivel.png" target="_blank"><img loading="lazy" src="efectos/revision/subida_nivel.png" alt="Espectrograma de subida_nivel"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article></div></section><section><h3>musica</h3><div class="rejilla">
+<article class="tarjeta" data-nombre="cancion-demo-chip">
+  <header><button class="tocar" aria-label="Reproducir cancion-demo-chip">▶</button>
+    <h2>cancion-demo-chip</h2></header>
+  <audio preload="auto" src="musica/cancion-demo-chip.mp3"></audio>
+  <table><tr><th>Duración</th><td>30.351 s</td></tr><tr><th>Pico</th><td>-1.38 dBFS</td></tr><tr><th>Sonoridad</th><td>-14.0 LUFS</td></tr><tr><th>Brillo</th><td>740 Hz</td></tr><tr><th>Formatos</th><td>mp3, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:39" title="graves (&lt;250 Hz): 39%">39%</span><span class="banda" style="flex:56" title="medios (250-2k): 56%">56%</span><span class="banda" style="flex:3" title="medios-agudos (2k-6k): 3%">3%</span><span class="banda" style="flex:2" title="agudos (&gt;6k): 2%">2%</span></div>
+  
+  <a href="musica/revision/cancion-demo-chip.png" target="_blank"><img loading="lazy" src="musica/revision/cancion-demo-chip.png" alt="Espectrograma de cancion-demo-chip"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="cancion-demo">
+  <header><button class="tocar" aria-label="Reproducir cancion-demo">▶</button>
+    <h2>cancion-demo</h2></header>
+  <audio preload="auto" src="musica/cancion-demo.mp3"></audio>
+  <table><tr><th>Duración</th><td>31.951 s</td></tr><tr><th>Pico</th><td>-1.44 dBFS</td></tr><tr><th>Sonoridad</th><td>-13.9 LUFS</td></tr><tr><th>Brillo</th><td>616 Hz</td></tr><tr><th>Formatos</th><td>mp3, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:54" title="graves (&lt;250 Hz): 54%">54%</span><span class="banda" style="flex:40" title="medios (250-2k): 40%">40%</span><span class="banda" style="flex:4" title="medios-agudos (2k-6k): 4%">4%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 1%">1%</span></div>
+  
+  <a href="musica/revision/cancion-demo.png" target="_blank"><img loading="lazy" src="musica/revision/cancion-demo.png" alt="Espectrograma de cancion-demo"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article></div></section>
+<p class="leyenda">Teclas 1–9: reproducir · Espacio: parar. Espectrograma: tiempo en horizontal, frecuencia en vertical (Hz),
+el color es la intensidad. Barras de energía: graves (&lt;250 Hz), medios, medios-agudos y agudos (&gt;6 kHz).</p>
+</main>
+<script>
+const tarjetas = [...document.querySelectorAll('.tarjeta')];
+let cola = [];
+function parar() { cola = []; tarjetas.forEach(t => { const a = t.querySelector('audio'); a.pause(); a.currentTime = 0; t.classList.remove('sonando'); }); }
+function tocar(t, alAcabar) {
+  parar(); const a = t.querySelector('audio'); t.classList.add('sonando');
+  a.onended = () => { t.classList.remove('sonando'); if (alAcabar) alAcabar(); };
+  a.play();
+}
+tarjetas.forEach(t => t.querySelector('.tocar').addEventListener('click', () => tocar(t)));
+document.getElementById('parar').onclick = parar;
+document.getElementById('todos').onclick = () => {
+  const lista = [...tarjetas];
+  const siguiente = () => { const t = lista.shift(); if (t) setTimeout(() => tocar(t, siguiente), 350); };
+  parar(); siguiente();
+};
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === ' ') { e.preventDefault(); parar(); }
+  const n = parseInt(e.key, 10); if (n >= 1 && n <= 9 && tarjetas[n - 1]) tocar(tarjetas[n - 1]);
+});
+const clave = 'sonido-claude:' + location.pathname;
+const guardadas = JSON.parse(localStorage.getItem(clave) || '{}');
+tarjetas.forEach(t => {
+  const i = t.querySelector('.nota'); i.value = guardadas[t.dataset.nombre] || '';
+  i.addEventListener('input', () => { guardadas[t.dataset.nombre] = i.value; localStorage.setItem(clave, JSON.stringify(guardadas)); });
+});
+document.getElementById('copiar').onclick = async () => {
+  const lineas = tarjetas.map(t => [t.dataset.nombre, t.querySelector('.nota').value.trim()]).filter(x => x[1]);
+  const texto = lineas.length ? 'Comentarios sobre los sonidos:\n' + lineas.map(([n, c]) => '- ' + n + ': ' + c).join('\n')
+                              : 'Todos los sonidos me valen.';
+  const estado = document.getElementById('copiado');
+  try { await navigator.clipboard.writeText(texto); estado.textContent = 'Copiado (' + lineas.length + ' comentarios)'; }
+  catch (e) {
+    const caja = document.getElementById('texto-copia'); caja.hidden = false; caja.value = texto; caja.focus(); caja.select();
+    estado.textContent = 'Cópialo del cuadro (Cmd/Ctrl+C)';
+  }
+};
+</script>
+</body></html>
