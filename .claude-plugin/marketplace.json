@@ -7,7 +7,7 @@
       "name": "sonido-lab",
       "source": "./",
       "description": "Efectos de sonido por código y música en MIDI (FluidSynth o chip), con revisión por espectrograma y página para escuchar y comentar.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }

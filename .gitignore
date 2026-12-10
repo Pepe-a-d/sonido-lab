@@ -5,3 +5,4 @@ __pycache__/
 # los WAV de la demo pesan mucho; la página usa los MP3
 demo/**/*.wav
 sonidos/
+demo-fantasia/**/*.wav

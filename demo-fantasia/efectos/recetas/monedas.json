@@ -1,0 +1,27 @@
+{
+ "nombre": "monedas",
+ "descripcion": "recoger un puñado de monedas de oro",
+ "capas": [
+  {
+   "fuente": "kenney_rpg:handleCoins"
+  },
+  {
+   "fuente": "kenney_rpg:handleCoins2",
+   "inicio": 0.42,
+   "tono": 2,
+   "db": -4
+  },
+  {
+   "fuente": "kenney_rpg:dropLeather",
+   "inicio": 0.7,
+   "db": -12,
+   "filtro": {
+    "pasaaltos": 200
+   }
+  }
+ ],
+ "sala": {
+  "segundos": 0.6,
+  "mezcla": 0.1
+ }
+}

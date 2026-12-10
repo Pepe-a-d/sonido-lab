@@ -1,0 +1,337 @@
+{
+  "_nota": "Catálogo del modo realista. Cada biblioteca es un repo de GitHub con licencia libre; cada instrumento dice qué carpetas descargar y cómo usarlas. Los samples se guardan como FLAC en la caché del usuario (preparar.py --realista).",
+  "bibliotecas": {
+    "vsco": {
+      "repo": "sgossner/VSCO-2-CE",
+      "rama": "master",
+      "licencia": "CC0-1.0",
+      "nombre": "Versilian Studios Chamber Orchestra 2 Community Edition"
+    },
+    "vcsl": {
+      "repo": "sgossner/VCSL",
+      "rama": "master",
+      "licencia": "CC0-1.0",
+      "nombre": "Versilian Community Sample Library"
+    },
+    "kenney_rpg": {
+      "repo": "ismetcabbar9-oss/kenney-audio-assets",
+      "rama": "master",
+      "licencia": "CC0-1.0",
+      "nombre": "Kenney RPG Audio (copia en GitHub del pack de kenney.nl)"
+    },
+    "kenney_impact": {
+      "repo": "mge372585-png/kenney-audio-packs",
+      "rama": "main",
+      "licencia": "CC0-1.0",
+      "nombre": "Kenney Impact Sounds (copia en GitHub del pack de kenney.nl)",
+      "zip": "kenney_impact-sounds.zip"
+    }
+  },
+  "instrumentos": {
+    "violines": {
+      "lib": "vsco",
+      "pan": -0.45,
+      "relajacion": 0.45,
+      "tecnicas": {
+        "sus": "Strings/Violin Section/susVib",
+        "spic": "Strings/Violin Section/Spic",
+        "trem": "Strings/Violin Section/Trem",
+        "pizz": "Strings/Violin Section/Pizz"
+      }
+    },
+    "violas": {
+      "lib": "vsco",
+      "pan": -0.15,
+      "relajacion": 0.45,
+      "tecnicas": {
+        "sus": "Strings/Viola Section/susvib",
+        "spic": "Strings/Viola Section/spic",
+        "trem": "Strings/Viola Section/trem",
+        "pizz": "Strings/Viola Section/pizz"
+      }
+    },
+    "chelos": {
+      "lib": "vsco",
+      "pan": 0.3,
+      "relajacion": 0.5,
+      "tecnicas": {
+        "sus": "Strings/Cello Section/susvib",
+        "spic": "Strings/Cello Section/spic",
+        "trem": "Strings/Cello Section/trem",
+        "pizz": "Strings/Cello Section/pizzT"
+      }
+    },
+    "contrabajo": {
+      "lib": "vsco",
+      "pan": 0.45,
+      "relajacion": 0.5,
+      "tecnicas": {
+        "sus": "Strings/Solo Contrabass/SusVib",
+        "spic": "Strings/Solo Contrabass/Spic",
+        "pizz": "Strings/Solo Contrabass/Pizz"
+      }
+    },
+    "arpa": {
+      "lib": "vsco",
+      "pan": -0.25,
+      "relajacion": 1.2,
+      "corta": true,
+      "tecnicas": {
+        "sus": "Strings/Harp"
+      }
+    },
+    "trompas": {
+      "lib": "vsco",
+      "pan": -0.2,
+      "relajacion": 0.5,
+      "tecnicas": {
+        "sus": "Brass/F Horn/sus",
+        "stac": "Brass/F Horn/stac"
+      }
+    },
+    "trombon": {
+      "lib": "vsco",
+      "pan": 0.25,
+      "relajacion": 0.4,
+      "tecnicas": {
+        "sus": "Brass/Tenor Trombone/sus",
+        "stac": "Brass/Tenor Trombone/stac"
+      }
+    },
+    "trompeta": {
+      "lib": "vsco",
+      "pan": 0.1,
+      "relajacion": 0.4,
+      "tecnicas": {
+        "sus": "Brass/Trumpet/sus",
+        "stac": "Brass/Trumpet/stac"
+      }
+    },
+    "tuba": {
+      "lib": "vsco",
+      "pan": 0.35,
+      "relajacion": 0.4,
+      "tecnicas": {
+        "sus": "Brass/Tuba/sus",
+        "stac": "Brass/Tuba/stac"
+      }
+    },
+    "flauta": {
+      "lib": "vsco",
+      "pan": 0.15,
+      "relajacion": 0.35,
+      "tecnicas": {
+        "sus": "Woodwinds/Flute/susvib",
+        "stac": "Woodwinds/Flute/stac"
+      }
+    },
+    "oboe": {
+      "lib": "vsco",
+      "pan": 0.05,
+      "relajacion": 0.3,
+      "tecnicas": {
+        "sus": "Woodwinds/Oboe/Vib"
+      }
+    },
+    "timbales": {
+      "lib": "vsco",
+      "pan": 0.0,
+      "relajacion": 2.0,
+      "corta": true,
+      "detectar_tono": true,
+      "excluir": "Roll|temp",
+      "tecnicas": {
+        "sus": "Percussion/Timpani"
+      }
+    },
+    "glockenspiel": {
+      "lib": "vsco",
+      "pan": 0.2,
+      "relajacion": 1.5,
+      "corta": true,
+      "tecnicas": {
+        "sus": "Percussion/Glock"
+      }
+    },
+    "arpa_celta": {
+      "lib": "vcsl",
+      "pan": -0.2,
+      "relajacion": 1.5,
+      "corta": true,
+      "tecnicas": {
+        "sus": "Chordophones/Composite Chordophones/Folk Harp"
+      }
+    },
+    "laud": {
+      "lib": "vcsl",
+      "pan": 0.25,
+      "relajacion": 0.8,
+      "corta": true,
+      "tecnicas": {
+        "sus": "Chordophones/Composite Chordophones/Strumstick/Finger"
+      }
+    },
+    "flauta_dulce": {
+      "lib": "vcsl",
+      "pan": 0.1,
+      "relajacion": 0.25,
+      "tecnicas": {
+        "sus": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Sustain",
+        "stac": "Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Staccato"
+      }
+    },
+    "ocarina": {
+      "lib": "vcsl",
+      "pan": 0.1,
+      "relajacion": 0.3,
+      "tecnicas": {
+        "sus": "Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib"
+      }
+    },
+    "campanas_mano": {
+      "lib": "vcsl",
+      "pan": 0.0,
+      "relajacion": 2.0,
+      "corta": true,
+      "tecnicas": {
+        "sus": "Idiophones/Struck Idiophones/Hand Chimes"
+      }
+    }
+  },
+  "alias": {
+    "cuerdas": "violines",
+    "violin": "violines",
+    "viola": "violas",
+    "chelo": "chelos",
+    "violonchelo": "chelos",
+    "contrabajo_arco": "contrabajo",
+    "pizzicato": "violines:pizz",
+    "cuerdas_tremolo": "violines:trem",
+    "trompa": "trompas",
+    "metales": "trompas",
+    "trombón": "trombon",
+    "flautin": "flauta",
+    "laúd": "laud",
+    "glock": "glockenspiel",
+    "campanas": "campanas_mano",
+    "flauta_pan": "flauta_dulce"
+  },
+  "percusion": {
+    "36": {
+      "lib": "vsco",
+      "archivos": "Percussion/BDrumNewhit_.*"
+    },
+    "35": {
+      "lib": "vsco",
+      "archivos": "Percussion/BDrumNewhit_.*"
+    },
+    "38": {
+      "lib": "vsco",
+      "archivos": "Percussion/Snare2-HitSN_.*"
+    },
+    "40": {
+      "lib": "vsco",
+      "archivos": "Percussion/Snare2-HitNS_.*"
+    },
+    "37": {
+      "lib": "vsco",
+      "archivos": "Percussion/Snare2-taps_.*"
+    },
+    "49": {
+      "lib": "vsco",
+      "archivos": "Percussion/cymbal-crash1_.*"
+    },
+    "57": {
+      "lib": "vcsl",
+      "archivos": "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_(ff|mf).*"
+    },
+    "55": {
+      "lib": "vsco",
+      "archivos": "Percussion/cymbal-crashshort_.*"
+    },
+    "51": {
+      "lib": "vsco",
+      "archivos": "Percussion/susCymb1-hitstick_.*"
+    },
+    "52": {
+      "lib": "vsco",
+      "archivos": "Percussion/gongHit_.*"
+    },
+    "42": {
+      "lib": "vcsl",
+      "archivos": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_.*"
+    },
+    "44": {
+      "lib": "vcsl",
+      "archivos": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_Close_.*"
+    },
+    "46": {
+      "lib": "vcsl",
+      "archivos": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_(HitO|Open).*"
+    },
+    "54": {
+      "lib": "vsco",
+      "archivos": "Percussion/Tamb1-Hit_.*"
+    },
+    "81": {
+      "lib": "vsco",
+      "archivos": "Percussion/Triangle3-Hit_.*"
+    },
+    "41": {
+      "lib": "vcsl",
+      "archivos": "Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_.*"
+    },
+    "45": {
+      "lib": "vcsl",
+      "archivos": "Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_.*"
+    },
+    "47": {
+      "lib": "vcsl",
+      "archivos": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_.*"
+    },
+    "50": {
+      "lib": "vcsl",
+      "archivos": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_.*"
+    },
+    "39": {
+      "lib": "vcsl",
+      "archivos": "Idiophones/Struck Idiophones/Claps/Clap_rr.*"
+    },
+    "56": {
+      "lib": "vcsl",
+      "archivos": "Idiophones/Struck Idiophones/Anvil/.*"
+    },
+    "70": {
+      "lib": "vcsl",
+      "archivos": "Idiophones/Struck Idiophones/Shaker, Small/.*Down.*"
+    }
+  },
+  "efectos": {
+    "_nota": "Carpetas descargadas para diseñar efectos (disenar.py las usa con 'fuente': 'lib:ruta/archivo').",
+    "vsco": [
+      "Percussion/Anvil_.*",
+      "Percussion/BellTree_.*",
+      "Percussion/gong.*",
+      "Percussion/susCymb1-.*",
+      "Percussion/zap.*",
+      "Percussion/alien.*",
+      "Percussion/bassdrum_rub.*",
+      "Percussion/Ratchet1-.*",
+      "Percussion/Snare2-roll.*"
+    ],
+    "vcsl": [
+      "Idiophones/Friction Idiophones/Wine Glasses/.*",
+      "Idiophones/Struck Idiophones/Mark Trees/.*",
+      "Idiophones/Struck Idiophones/Bell Tree/.*",
+      "Membranophones/Other Membranophones/Ocean Drum/.*",
+      "Idiophones/Struck Idiophones/Gong 1/.*",
+      "Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_hit.*"
+    ],
+    "kenney_rpg": [
+      "Audio \\(295 files\\)/RPG sounds \\(50 sounds\\)/.*"
+    ],
+    "kenney_impact": [
+      ".*"
+    ]
+  }
+}

@@ -1,7 +1,8 @@
-"""Música de sonido-lab: canción JSON -> MIDI -> WAV (FluidSynth + SoundFont, o modo chip) -> MP3/OGG.
+"""Música de sonido-lab: canción JSON -> MIDI -> WAV (orquesta grabada, FluidSynth + SoundFont, o chip) -> MP3/OGG.
 
 Uso:
   python3 musica.py cancion.json -o sonidos/musica --formatos wav,mp3
+  python3 musica.py cancion.json --modo orquesta      (modo realista: samples grabados de VSCO 2 / VCSL)
   python3 musica.py cancion.json --modo chip          (8 bits, sin FluidSynth)
   python3 musica.py cancion.json --solo-midi          (solo el .mid, para abrirlo en GarageBand)
 
@@ -19,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import midi  # noqa: E402
 from comun import (SR, buscar, convertir, correr, dir_cache, escribir_wav, leer_json,  # noqa: E402
-                   leer_wav, limitar_pico_real, normalizar_lufs, normalizar_pico)
+                   leer_wav, limitar_pico_real, normalizar_lufs, normalizar_pico, python_realista)
 
 SF2_NOMBRE = "GeneralUser-GS.sf2"
 
@@ -201,12 +202,22 @@ def generar(ruta_cancion, salida, modo="auto", formatos=("wav",), sf2=None, solo
         return resumen
 
     sf = buscar_sf2(sf2)
+    if modo == "auto" and cancion.get("realista"):
+        modo = "orquesta"
     if modo == "auto":
         modo = "fluidsynth" if (buscar("fluidsynth") and sf) else "chip"
         if modo == "chip":
             print("  (sin FluidSynth o sin SoundFont: uso el modo chip; ejecuta preparar.py para el modo realista)")
     ruta_wav = salida / f"{nombre}.wav"
-    if modo == "fluidsynth":
+    if modo == "orquesta":
+        py = python_realista()
+        if not py:
+            sys.exit("Falta el modo realista. Ejecuta: python3 scripts/preparar.py --realista")
+        orq = Path(__file__).resolve().parent / "realista" / "orquesta.py"
+        cod, out, err = correr([str(py), str(orq), str(ruta_cancion), str(ruta_wav), "--cola", str(cola)])
+        if cod != 0:
+            sys.exit((err or out.decode("utf-8", "replace")).strip()[-800:])
+    elif modo == "fluidsynth":
         if not sf:
             sys.exit("No encuentro el SoundFont. Ejecuta: python3 scripts/preparar.py")
         render_fluidsynth(ruta_mid, ruta_wav, sf, float(cancion.get("ganancia_fluidsynth", 0.6)))
@@ -235,7 +246,7 @@ def main():
     ap = argparse.ArgumentParser(description="Convierte una canción JSON en MIDI y audio.")
     ap.add_argument("cancion")
     ap.add_argument("-o", "--salida", default="sonidos/musica")
-    ap.add_argument("--modo", choices=["auto", "fluidsynth", "chip"], default="auto")
+    ap.add_argument("--modo", choices=["auto", "orquesta", "fluidsynth", "chip"], default="auto")
     ap.add_argument("--formatos", default="wav,mp3")
     ap.add_argument("--sf2", help="otro SoundFont (.sf2)")
     ap.add_argument("--lufs", type=float, help="sonoridad final (por defecto -14, la de las plataformas)")

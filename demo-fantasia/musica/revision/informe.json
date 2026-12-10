@@ -1,0 +1,62 @@
+{
+  "combate": {
+    "formato": "pcm_s16le",
+    "hz": 44100,
+    "canales": 2,
+    "duracion_s": 60.0,
+    "pico_dbfs": -3.15,
+    "rms_dbfs": -18.67,
+    "dc": -1.3e-05,
+    "muestras_al_tope": 0,
+    "lufs": -16.1,
+    "lra_lu": 3.1,
+    "pico_real_dbtp": -2.8,
+    "silencio_inicio_s": 0.0,
+    "silencio_final_s": 0.0,
+    "final_brusco": true,
+    "energia_%": {
+      "graves (<250 Hz)": 41,
+      "medios (250-2k)": 55,
+      "medios-agudos (2k-6k)": 4,
+      "agudos (>6k)": 0
+    },
+    "brillo_hz": 584,
+    "ruidoso_%": 0,
+    "tipo": "musica",
+    "bucle": true,
+    "empalme_salto": 0.001,
+    "archivo": "combate.wav",
+    "avisos": [],
+    "imagen": "revision/combate.png"
+  },
+  "exploracion": {
+    "formato": "pcm_s16le",
+    "hz": 44100,
+    "canales": 2,
+    "duracion_s": 60.0,
+    "pico_dbfs": -1.55,
+    "rms_dbfs": -19.17,
+    "dc": -1.6e-05,
+    "muestras_al_tope": 0,
+    "lufs": -16.0,
+    "lra_lu": 3.7,
+    "pico_real_dbtp": -1.5,
+    "silencio_inicio_s": 0.0,
+    "silencio_final_s": 0.0,
+    "final_brusco": true,
+    "energia_%": {
+      "graves (<250 Hz)": 13,
+      "medios (250-2k)": 83,
+      "medios-agudos (2k-6k)": 4,
+      "agudos (>6k)": 0
+    },
+    "brillo_hz": 850,
+    "ruidoso_%": 0,
+    "tipo": "musica",
+    "bucle": true,
+    "empalme_salto": 0.056,
+    "archivo": "exploracion.wav",
+    "avisos": [],
+    "imagen": "revision/exploracion.png"
+  }
+}

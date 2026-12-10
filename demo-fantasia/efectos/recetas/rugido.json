@@ -1,0 +1,45 @@
+{
+ "nombre": "rugido",
+ "descripcion": "rugido de una bestia grande (dragón, troll)",
+ "capas": [
+  {
+   "ia": "Huge monster roar, deep growling dragon roar, aggressive creature",
+   "segundos": 3.5,
+   "semilla": 1,
+   "fundido": [
+    0.05,
+    0.6
+   ]
+  },
+  {
+   "ia": "Huge monster roar, deep growling dragon roar, aggressive creature",
+   "segundos": 3.5,
+   "semilla": 1,
+   "tono": -4,
+   "db": -5,
+   "fundido": [
+    0.05,
+    0.6
+   ],
+   "filtro": {
+    "pasabajos": 2500
+   }
+  },
+  {
+   "fuente": "vcsl:bassdrum_hit_ff",
+   "recorte": [
+    0,
+    1.6
+   ],
+   "db": -12,
+   "fundido": [
+    0,
+    1.0
+   ]
+  }
+ ],
+ "sala": {
+  "segundos": 1.8,
+  "mezcla": 0.22
+ }
+}

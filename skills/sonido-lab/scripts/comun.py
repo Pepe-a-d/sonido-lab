@@ -20,7 +20,7 @@ AQUI = Path(__file__).resolve().parent
 # ---------------------------------------------------------------- rutas
 
 def dir_cache():
-    """Carpeta donde se guarda el SoundFont descargado."""
+    """Carpeta de la caché: SoundFont, samples, modelos de IA y el entorno del modo realista."""
     if os.name == "nt":
         base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
     else:
@@ -28,6 +28,13 @@ def dir_cache():
     d = base / "sonido-lab"
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def python_realista():
+    """Python del entorno del modo realista (numpy, scipy, soundfile y MLX), o None si no está instalado."""
+    v = dir_cache() / "venv"
+    p = v / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    return p if p.exists() else None
 
 
 def buscar(programa):

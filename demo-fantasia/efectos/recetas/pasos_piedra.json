@@ -1,0 +1,40 @@
+{
+ "nombre": "pasos_piedra",
+ "descripcion": "cuatro pasos con botas en un pasillo de piedra",
+ "capas": [
+  {
+   "fuente": "kenney_impact:footstep_concrete_000",
+   "tono": 0
+  },
+  {
+   "fuente": "kenney_impact:footstep_concrete_002",
+   "tono": -1,
+   "inicio": 0.46,
+   "db": -1
+  },
+  {
+   "fuente": "kenney_impact:footstep_concrete_001",
+   "tono": -1,
+   "inicio": 0.93
+  },
+  {
+   "fuente": "kenney_impact:footstep_concrete_004",
+   "tono": 0,
+   "inicio": 1.38,
+   "db": -1
+  },
+  {
+   "fuente": "kenney_rpg:cloth1",
+   "db": -20,
+   "inicio": 0.1,
+   "filtro": {
+    "pasaaltos": 500
+   }
+  }
+ ],
+ "sala": {
+  "segundos": 1.3,
+  "mezcla": 0.28
+ },
+ "pasaaltos": 70
+}

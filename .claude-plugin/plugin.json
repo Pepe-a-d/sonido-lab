@@ -1,9 +1,9 @@
 {
   "name": "sonido-lab",
-  "version": "1.0.0",
-  "description": "Efectos de sonido y música como archivos de audio, gratis y sin MCP: síntesis por código, partitura MIDI renderizada con FluidSynth (o en modo chip de 8 bits) y revisión con ffmpeg y espectrogramas, porque Claude no oye.",
+  "version": "1.1.0",
+  "description": "Efectos de sonido y música como archivos de audio, gratis y sin MCP: síntesis por código, partitura MIDI renderizada con FluidSynth (o en modo chip de 8 bits), modo realista con grabaciones CC0, orquesta grabada e IA local y revisión con ffmpeg y espectrogramas, porque Claude no oye.",
   "author": { "name": "Pepe-a-d" },
   "repository": "https://github.com/Pepe-a-d/sonido-lab",
   "license": "MIT",
-  "keywords": ["audio", "sonido", "efectos", "sfx", "musica", "midi", "fluidsynth", "chiptune", "ffmpeg", "juegos"]
+  "keywords": ["audio", "sonido", "efectos", "sfx", "musica", "midi", "fluidsynth", "chiptune", "ffmpeg", "juegos", "orquesta", "realista"]
 }

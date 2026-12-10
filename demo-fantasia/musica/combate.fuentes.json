@@ -1,0 +1,65 @@
+{
+ "nombre": "combate",
+ "capas": [
+  {
+   "fuente": "violines_spic (violines:spic)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "chelos_spic (chelos:spic)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "contrabajo (contrabajo:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "trompas (trompas:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "trompetas (trompeta:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "trombones (trombon:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "tuba (tuba:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "timbales (timbales:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "percusion (percusión)",
+   "biblioteca": "Versilian Community Sample Library",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL"
+  },
+  {
+   "fuente": "percusion (percusión)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  }
+ ]
+}

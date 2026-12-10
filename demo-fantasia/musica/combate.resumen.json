@@ -1,0 +1,40 @@
+{
+  "nombre": "combate",
+  "midi": "combate.mid",
+  "segundos": 60.0,
+  "secciones": [
+    {
+      "seccion": "A",
+      "inicio_s": 0.0,
+      "compases": 8.0
+    },
+    {
+      "seccion": "B",
+      "inicio_s": 13.333,
+      "compases": 8.0
+    },
+    {
+      "seccion": "C",
+      "inicio_s": 26.667,
+      "compases": 4.0
+    },
+    {
+      "seccion": "A2",
+      "inicio_s": 33.333,
+      "compases": 8.0
+    },
+    {
+      "seccion": "D",
+      "inicio_s": 46.667,
+      "compases": 8.0
+    }
+  ],
+  "avisos": [],
+  "bucle": true,
+  "modo": "orquesta",
+  "archivos": [
+    "combate.wav",
+    "combate.mp3",
+    "combate.ogg"
+  ]
+}

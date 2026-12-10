@@ -1,0 +1,31 @@
+{
+ "nombre": "puerta_madera",
+ "descripcion": "abrir una puerta de madera vieja con pestillo",
+ "capas": [
+  {
+   "fuente": "kenney_rpg:metalLatch",
+   "db": -3
+  },
+  {
+   "fuente": "kenney_rpg:creak2",
+   "inicio": 0.18,
+   "tono": -4,
+   "db": -2
+  },
+  {
+   "fuente": "kenney_rpg:doorOpen_2",
+   "inicio": 0.22,
+   "tono": -1
+  },
+  {
+   "fuente": "kenney_rpg:creak1",
+   "inicio": 0.75,
+   "tono": -6,
+   "db": -8
+  }
+ ],
+ "sala": {
+  "segundos": 1.0,
+  "mezcla": 0.16
+ }
+}

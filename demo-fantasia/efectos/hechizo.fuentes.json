@@ -1,0 +1,23 @@
+{
+ "nombre": "hechizo",
+ "capas": [
+  {
+   "fuente": "vcsl:BellTree_Stroke_1_Mid",
+   "biblioteca": "Versilian Community Sample Library",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL"
+  },
+  {
+   "fuente": "IA: \"Magic spell cast, shimmering sparkles and a whoosh, fantasy game sound effect\" (semilla 3)",
+   "nombre": "Stable Audio 3 (Stability AI), generado en local",
+   "licencia": "Stability AI Community License",
+   "url": "https://stability.ai/license"
+  },
+  {
+   "fuente": "vcsl:glass2_F#4_Fast_1_Decay",
+   "biblioteca": "Versilian Community Sample Library",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL"
+  }
+ ]
+}

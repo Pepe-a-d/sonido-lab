@@ -1,0 +1,38 @@
+{
+ "nombre": "hechizo",
+ "descripcion": "lanzar un hechizo arcano",
+ "capas": [
+  {
+   "fuente": "vcsl:BellTree_Stroke_1_Mid",
+   "recorte": [
+    0,
+    2.2
+   ],
+   "db": -5,
+   "fundido": [
+    0.005,
+    0.8
+   ]
+  },
+  {
+   "ia": "Magic spell cast, shimmering sparkles and a whoosh, fantasy game sound effect",
+   "segundos": 3,
+   "semilla": 3,
+   "inicio": 0.08
+  },
+  {
+   "fuente": "vcsl:glass2_F#4_Fast_1_Decay",
+   "tono": 12,
+   "db": -10,
+   "inicio": 0.15,
+   "fundido": [
+    0.05,
+    1.0
+   ]
+  }
+ ],
+ "sala": {
+  "segundos": 1.6,
+  "mezcla": 0.25
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "nombre": "rugido",
+ "capas": [
+  {
+   "fuente": "IA: \"Huge monster roar, deep growling dragon roar, aggressive creature\" (semilla 1)",
+   "nombre": "Stable Audio 3 (Stability AI), generado en local",
+   "licencia": "Stability AI Community License",
+   "url": "https://stability.ai/license"
+  },
+  {
+   "fuente": "IA: \"Huge monster roar, deep growling dragon roar, aggressive creature\" (semilla 1)",
+   "nombre": "Stable Audio 3 (Stability AI), generado en local",
+   "licencia": "Stability AI Community License",
+   "url": "https://stability.ai/license"
+  },
+  {
+   "fuente": "vcsl:bassdrum_hit_ff",
+   "biblioteca": "Versilian Community Sample Library",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL"
+  }
+ ]
+}

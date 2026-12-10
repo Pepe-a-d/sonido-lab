@@ -1,0 +1,47 @@
+{
+ "nombre": "flecha",
+ "descripcion": "disparo de arco: cuerda, vuelo e impacto en madera",
+ "capas": [
+  {
+   "fuente": "kenney_rpg:knifeSlice",
+   "tono": -5,
+   "db": -6,
+   "filtro": {
+    "pasabajos": 3000
+   }
+  },
+  {
+   "ia": "Arrow whoosh, an arrow flying fast past the listener",
+   "segundos": 1.5,
+   "semilla": 2,
+   "recorte": [
+    0.3,
+    0.75
+   ],
+   "inicio": 0.05,
+   "db": -6,
+   "filtro": {
+    "pasaaltos": 700,
+    "pasabajos": 7000
+   },
+   "fundido": [
+    0.15,
+    0.25
+   ]
+  },
+  {
+   "fuente": "kenney_impact:impactWood_heavy_001",
+   "inicio": 0.48
+  },
+  {
+   "fuente": "kenney_impact:impactPlank_medium_000",
+   "inicio": 0.49,
+   "db": -6,
+   "tono": 3
+  }
+ ],
+ "sala": {
+  "segundos": 0.8,
+  "mezcla": 0.12
+ }
+}

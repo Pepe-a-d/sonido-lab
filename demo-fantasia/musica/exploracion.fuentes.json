@@ -1,0 +1,71 @@
+{
+ "nombre": "exploracion",
+ "capas": [
+  {
+   "fuente": "arpa (arpa_celta:sus)",
+   "biblioteca": "Versilian Community Sample Library",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL"
+  },
+  {
+   "fuente": "flauta (flauta:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "oboe (oboe:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "violines (violines:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "violas (violas:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "chelos (chelos:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "contrabajo (contrabajo:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "trompas (trompas:sus)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  {
+   "fuente": "campanas (campanas_mano:sus)",
+   "biblioteca": "Versilian Community Sample Library",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL"
+  },
+  {
+   "fuente": "percusion (percusión)",
+   "biblioteca": "Versilian Community Sample Library",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL"
+  },
+  {
+   "fuente": "percusion (percusión)",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  }
+ ]
+}

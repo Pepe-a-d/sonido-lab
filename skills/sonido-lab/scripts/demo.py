@@ -33,8 +33,10 @@ def recoger(carpeta):
     sonidos = []
     for nombre, archivos in por_nombre.items():
         archivos.sort(key=lambda p: PREFERENCIA.index(p.suffix.lower()) if p.suffix.lower() in PREFERENCIA else 99)
+        fuentes = carpeta / f"{nombre}.fuentes.json"
         sonidos.append({"nombre": nombre, "audio": archivos[0], "formatos": [p.suffix[1:] for p in archivos],
-                        "info": informe.get(nombre, {}), "imagen": carpeta / "revision" / f"{nombre}.png"})
+                        "info": informe.get(nombre, {}), "imagen": carpeta / "revision" / f"{nombre}.png",
+                        "fuentes": json.loads(fuentes.read_text(encoding="utf-8")) if fuentes.exists() else None})
     return sonidos
 
 
@@ -69,6 +71,12 @@ def tarjeta(s, i, base):
     img = (f'<a href="{rel(s["imagen"])}" target="_blank"><img loading="lazy" src="{rel(s["imagen"])}" '
            f'alt="Espectrograma de {html.escape(s["nombre"])}"></a>') if s["imagen"].exists() else ""
     tecla = f'<kbd>{i + 1}</kbd>' if i < 9 else ""
+    origen = ""
+    if s.get("fuentes"):  # modo realista: de dónde sale cada capa y con qué licencia
+        items = "".join(f"<li>{html.escape(c['fuente'])} · {html.escape(c.get('biblioteca', c.get('nombre', '')))} "
+                        f"({html.escape(c.get('licencia', ''))})</li>" for c in s["fuentes"].get("capas", []))
+        origen = f'<details class="fuentes"><summary>Fuentes y licencias</summary><ul>{items}</ul></details>'
+
     return f"""
 <article class="tarjeta" data-nombre="{html.escape(s['nombre'])}">
   <header><button class="tocar" aria-label="Reproducir {html.escape(s['nombre'])}">▶</button>
@@ -77,6 +85,7 @@ def tarjeta(s, i, base):
   <table>{tabla}</table>
   {'<div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos">' + barras + '</div>' if barras else ''}
   {'<ul class="avisos">' + avisos + '</ul>' if avisos else ''}
+  {origen}
   {img}
   <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
 </article>"""
@@ -110,6 +119,7 @@ th {{ text-align:left; color:var(--suave); font-weight:500; padding:1px 12px 1px
 .banda {{ display:flex; align-items:center; justify-content:center; color:#071018; min-width:0; overflow:hidden; }}
 .banda:nth-child(1) {{ background:#7c6cff; }} .banda:nth-child(2) {{ background:#5ec8ff; }}
 .banda:nth-child(3) {{ background:#7de0a8; }} .banda:nth-child(4) {{ background:#ffd36e; }}
+.fuentes {{ font-size:12px; opacity:.85; }} .fuentes ul {{ margin:4px 0 0; padding-left:18px; }}
 .avisos {{ margin:0; padding-left:18px; color:var(--aviso); font-size:13px; }}
 img {{ width:100%; border-radius:6px; display:block; }}
 .nota {{ font:inherit; font-size:14px; background:var(--fondo); color:var(--texto); border:1px solid var(--borde); border-radius:8px; padding:8px 10px; }}

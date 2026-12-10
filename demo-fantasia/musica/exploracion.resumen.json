@@ -1,0 +1,30 @@
+{
+  "nombre": "exploracion",
+  "midi": "exploracion.mid",
+  "segundos": 60.0,
+  "secciones": [
+    {
+      "seccion": "A",
+      "inicio_s": 0.0,
+      "compases": 8.0
+    },
+    {
+      "seccion": "B",
+      "inicio_s": 24.0,
+      "compases": 8.0
+    },
+    {
+      "seccion": "C",
+      "inicio_s": 48.0,
+      "compases": 4.0
+    }
+  ],
+  "avisos": [],
+  "bucle": true,
+  "modo": "orquesta",
+  "archivos": [
+    "exploracion.wav",
+    "exploracion.mp3",
+    "exploracion.ogg"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+ "nombre": "pocion",
+ "descripcion": "beber una poción curativa",
+ "capas": [
+  {
+   "fuente": "kenney_impact:impactGlass_light_000",
+   "db": -4
+  },
+  {
+   "ia": "Liquid bubbling inside a glass flask, magical potion bubbles",
+   "segundos": 2.5,
+   "semilla": 1,
+   "recorte": [
+    0.2,
+    1.2
+   ],
+   "inicio": 0.12,
+   "db": -8,
+   "filtro": {
+    "pasaaltos": 250
+   },
+   "fundido": [
+    0.1,
+    0.3
+   ]
+  },
+  {
+   "ia": "Person drinking from a glass bottle, gulping liquid",
+   "segundos": 2.5,
+   "semilla": 2,
+   "recorte": [
+    0.3,
+    1.4
+   ],
+   "inicio": 0.35,
+   "db": -2,
+   "fundido": [
+    0.05,
+    0.2
+   ]
+  },
+  {
+   "fuente": "vcsl:glass2_F#4_Fast_1_Decay",
+   "tono": 12,
+   "inicio": 1.4,
+   "db": -14,
+   "fundido": [
+    0.08,
+    0.8
+   ]
+  },
+  {
+   "fuente": "vcsl:BellTree_Stroke_3_Mid",
+   "recorte": [
+    0,
+    1.4
+   ],
+   "inicio": 1.45,
+   "db": -16,
+   "fundido": [
+    0.01,
+    0.6
+   ]
+  }
+ ],
+ "sala": {
+  "segundos": 1.0,
+  "mezcla": 0.15
+ }
+}

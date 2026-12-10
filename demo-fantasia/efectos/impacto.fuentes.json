@@ -1,0 +1,29 @@
+{
+ "nombre": "impacto",
+ "capas": [
+  {
+   "fuente": "kenney_impact:impactPunch_heavy_000",
+   "biblioteca": "Kenney Impact Sounds (copia en GitHub del pack de kenney.nl)",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/mge372585-png/kenney-audio-packs"
+  },
+  {
+   "fuente": "kenney_impact:impactMining_000",
+   "biblioteca": "Kenney Impact Sounds (copia en GitHub del pack de kenney.nl)",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/mge372585-png/kenney-audio-packs"
+  },
+  {
+   "fuente": "vcsl:bassdrum_hit_ff",
+   "biblioteca": "Versilian Community Sample Library",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL"
+  },
+  {
+   "fuente": "vsco:cymbal-crashshort_v1",
+   "biblioteca": "Versilian Studios Chamber Orchestra 2 Community Edition",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  }
+ ]
+}

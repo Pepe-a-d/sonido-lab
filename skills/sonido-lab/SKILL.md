@@ -1,13 +1,13 @@
 ---
 name: sonido-lab
-description: Genera efectos de sonido y música como archivos de audio (WAV, MP3, OGG) con herramientas gratuitas y sin MCP ni servicios de pago. Los efectos se sintetizan por código a partir de recetas JSON (estilo sfxr/ZzFX); la música se compone como partitura (notación propia → MIDI) y se renderiza con FluidSynth y el SoundFont GeneralUser GS, o en modo chip de 8 bits sin instalar nada. Como Claude no oye, cada sonido pasa por una revisión con ffmpeg (duración, pico, sonoridad, contorno de tono, reparto de energía y espectrograma que Claude mira) y se entrega con una página HTML para escucharlo y comentarlo. Úsalo siempre que el usuario quiera sonidos, efectos de sonido, SFX, música, banda sonora, jingle, melodía, bucle de música, sonidos para un juego, una app o un vídeo, un archivo MIDI o un "pitido", aunque no nombre este skill. También para retocar sonidos ya hechos con él ("más grave", "más corto", "menos chillón").
+description: Genera efectos de sonido y música como archivos de audio (WAV, MP3, OGG) con herramientas gratuitas y sin MCP ni servicios de pago. Los efectos se sintetizan por código a partir de recetas JSON (estilo sfxr/ZzFX); la música se compone como partitura (notación propia → MIDI) y se renderiza con FluidSynth y el SoundFont GeneralUser GS, o en modo chip de 8 bits sin instalar nada. Con el modo realista los efectos se montan por capas con grabaciones CC0 (Kenney, Versilian) e IA local (Stable Audio 3, sin cuenta) y la música suena con orquesta grabada (VSCO 2 CE, VCSL). Como Claude no oye, cada sonido pasa por una revisión con ffmpeg (duración, pico, sonoridad, contorno de tono, reparto de energía y espectrograma que Claude mira) y se entrega con una página HTML para escucharlo y comentarlo. Úsalo siempre que el usuario quiera sonidos, efectos de sonido, SFX, música, banda sonora, jingle, melodía, bucle de música, sonidos para un juego, una app o un vídeo, sonido realista o que no suene sintetizado, música orquestal o épica, un archivo MIDI o un "pitido", aunque no nombre este skill. También para retocar sonidos ya hechos con él ("más grave", "más corto", "menos chillón").
 ---
 
 # sonido-lab
 
 Haces sonido sin oírlo. Por eso el método es siempre el mismo: **escribir → generar → medir y mirar → corregir → entregar con una página para que la persona escuche y opine**. Nunca entregues un sonido que no hayas revisado con `revisar.py` y cuyo espectrograma no hayas mirado.
 
-Todo vive en `scripts/` (Python estándar, sin pip). Rutas relativas a la carpeta de este skill; llámalo como `python3 <skill>/scripts/...`.
+Todo vive en `scripts/` (Python estándar, sin pip; el modo realista instala su propio entorno con numpy y scipy en la caché). Rutas relativas a la carpeta de este skill; llámalo como `python3 <skill>/scripts/...`.
 
 | Script | Qué hace |
 | --- | --- |
@@ -15,7 +15,11 @@ Todo vive en `scripts/` (Python estándar, sin pip). Rutas relativas a la carpet
 | `efectos.py` | Recetas JSON → WAV/MP3/OGG. `--lista` muestra los presets. |
 | `musica.py` | Canción JSON → `.mid` → WAV (FluidSynth o `--modo chip`) → MP3/OGG, normalizada a -14 LUFS. |
 | `revisar.py` | Mide cada audio y dibuja su espectrograma y forma de onda. Son tus oídos. |
-| `demo.py` | Página HTML con reproductores, medidas, espectrogramas y comentarios para copiar. |
+| `demo.py` | Página HTML con reproductores, medidas, espectrogramas, procedencia y comentarios para copiar. |
+| `realista/descargar.py` | Baja los samples CC0 (orquesta, percusión y foley) a la caché, en FLAC. |
+| `realista/orquesta.py` | Sampler orquestal: lo usa `musica.py --modo orquesta`. |
+| `realista/disenar.py` | Efectos realistas por capas: grabaciones + IA, recortadas, afinadas, filtradas y mezcladas. |
+| `realista/ia.py` | IA local (Stable Audio 3): detecta el equipo, instala el modelo que cabe y genera. |
 
 ## 0. Preparar (una vez por máquina)
 
@@ -24,6 +28,8 @@ python3 <skill>/scripts/preparar.py
 ```
 
 Al final imprime un JSON. Si `musica` dice `chip (8 bits)` es que FluidSynth no se pudo instalar: la música sale igual, pero con ondas de 8 bits. Díselo a la persona si pidió sonido realista.
+
+Para sonido realista, `python3 <skill>/scripts/preparar.py --realista` hace además dos cosas. Detecta el equipo (sistema, RAM, núcleos, GPU, disco) e instala el modelo de IA local que cabe: Stable Audio 3, sin cuenta ni token. También baja los samples CC0. El JSON dice en `realista` el nivel elegido (`ninguno`, `pequeño` o `medio`) y por qué. La tabla de niveles, umbrales y tamaños está en `references/realista-ia.md`. Para generar: `scripts/realista/ia.py "<descripción en inglés>" --pulir`. Con efectos de impacto pide 6-10 s y añade `--primer-golpe`, porque sm-sfx con 1-3 s suele dar un retumbe grave sin agudos. Revisa siempre con `revisar.py`.
 
 ## 1. Entender el encargo
 
@@ -35,7 +41,15 @@ Antes de escribir nada, deja claro (preguntando solo lo que no puedas deducir de
 - **Duración** aproximada: los efectos de interfaz duran menos de 0,15 s; los de juego, 0,1–1,5 s. La música de juego suele ser un bucle de 30–90 s.
 - **Dónde guardarlos**: por defecto `sonidos/efectos` y `sonidos/musica` dentro del proyecto.
 
-Sé sincero con los límites: este skill hace muy bien los sonidos sintéticos (retro, interfaz, ciencia ficción, impactos, explosiones estilizadas) y la música instrumental con instrumentos General MIDI. No hace voces, ni grabaciones realistas (lluvia de verdad, un motor concreto, ambientes de calle), ni música con calidad de estudio. Si piden eso, dilo antes de empezar.
+**Elige el camino según lo que pidan** (si no lo dicen, deduce del proyecto):
+
+| Piden | Efectos | Música |
+| --- | --- | --- |
+| retro, 8 bits, pixel art, arcade | `efectos.py` (síntesis) | `musica.py --modo chip` |
+| interfaz limpia, ciencia ficción, estilizado | `efectos.py` | `musica.py` (FluidSynth) |
+| realista, "que no suene sintetizado", fantasía, épico, orquestal, cine, foley | `realista/disenar.py` (grabaciones + IA) | `musica.py --modo orquesta` |
+
+Sé sincero con los límites: no hace voces ni diálogo, ni música con calidad de estudio grande (la orquesta es de cámara, unos 20 instrumentos, sin coro ni legato real). La IA local es pequeña: va bien para texturas (magia, rugidos, burbujas, ambientes) y mal para sonidos concretos con brillo metálico (una espada, una moneda): para esos usa grabaciones. Si piden algo que no se puede, dilo antes de empezar.
 
 ## 2. Efectos de sonido
 
@@ -68,6 +82,14 @@ Sé sincero con los límites: este skill hace muy bien los sonidos sintéticos (
    - Lee los avisos `⚠`. Un compás mal medido o una pista más corta que la sección es un error tuyo: corrígelo antes de seguir.
    - `--modo chip` da la versión de 8 bits. `--solo-midi` deja solo el `.mid` (se puede abrir en GarageBand, Logic o cualquier editor MIDI para cambiar instrumentos).
 
+## 3b. Modo realista
+
+Prepara una vez con `python3 <skill>/scripts/preparar.py --realista` (ver el apartado 0). Lo pesado corre con el Python del entorno realista, `<caché>/venv/bin/python` (en Windows `Scripts\python.exe`); en los ejemplos, `$PY`. Todo está en `references/realista.md`: instrumentos, formato de las recetas, qué fuente usar para cada tipo de efecto y cómo describir a la IA.
+
+**Música con orquesta grabada.** La misma notación de siempre; cada pista elige instrumento con `"realista": "violines:spic"` (instrumento:técnica, p. ej. `chelos`, `trompas:stac`, `arpa_celta`, `timbales`) y la canción lleva `"realista": true`. `python3 <skill>/scripts/musica.py cancion.json --modo orquesta`. Escribe para la orquesta: cuerdas sostenidas con `articulacion: 1`, ostinatos en `spic`, la melodía en una madera o un metal y el acompañamiento 6-8 dB por debajo. Ejemplos completos: `ejemplos/fantasia/exploracion.json` y `combate.json`.
+
+**Efectos por capas.** Busca fuentes con `$PY <skill>/scripts/realista/disenar.py --buscar "door|creak"`. Si ninguna grabación encaja, genera candidatos de IA con `realista/ia.py "<descripción en inglés>" --semillas 1-4` y elige con `revisar.py`. Escribe una receta (lista de capas con fuente, inicio, tono, dB, filtro y fundido) y genera: `$PY <skill>/scripts/realista/disenar.py efectos.json -o sonidos/efectos --formatos wav,mp3,ogg`. Ejemplo con los 10 efectos de un juego de fantasía: `ejemplos/fantasia/efectos.json`. Cada efecto deja `<nombre>.fuentes.json` con la procedencia y la licencia de cada capa, y la página de `demo.py` la enseña.
+
 ## 4. Revisar (obligatorio)
 
 ```bash
@@ -93,7 +115,7 @@ python3 <skill>/scripts/demo.py sonidos/efectos sonidos/musica -o sonidos/index.
 
 Abre la página (o di cómo abrirla: basta con doble clic). Pide a la persona que escuche y escriba en el campo de cada sonido lo que cambiaría. El botón **Copiar comentarios para Claude** le deja el texto listo para pegártelo. Con esos comentarios, usa la tabla de `references/efectos.md` (o el apartado de retoques de `references/musica.md`) para traducir "más grave", "más corto", "menos chillón", "más épico"... a parámetros, vuelve a generar, revisa y actualiza la página.
 
-En el mensaje final da la lista de archivos con su ruta y duración, di qué no has podido comprobar (por ejemplo, cómo suena dentro del juego) y, si el proyecto es un juego web, cómo cargarlos (un `new Audio('sonidos/efectos/salto.mp3')` o el sistema de audio que ya use el proyecto).
+En el mensaje final da la lista de archivos con su ruta y duración, en modo realista de dónde sale cada sonido (grabación, IA o ambas, con su licencia), di qué no has podido comprobar (por ejemplo, cómo suena dentro del juego) y, si el proyecto es un juego web, cómo cargarlos (un `new Audio('sonidos/efectos/salto.mp3')` o el sistema de audio que ya use el proyecto).
 
 ## Errores frecuentes
 

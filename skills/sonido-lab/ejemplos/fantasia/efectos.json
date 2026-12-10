@@ -1,0 +1,422 @@
+[
+ {
+  "nombre": "espada",
+  "descripcion": "desenvainar una espada de acero",
+  "capas": [
+   {
+    "fuente": "kenney_rpg:drawKnife2",
+    "tono": -3
+   },
+   {
+    "fuente": "kenney_rpg:drawKnife3",
+    "tono": 2,
+    "db": -9,
+    "inicio": 0.02,
+    "filtro": {
+     "pasaaltos": 2000
+    }
+   },
+   {
+    "fuente": "vcsl:Anvil_Hit3_v1_rr1_Mid",
+    "inicio": 0.3,
+    "tono": 12,
+    "db": -13,
+    "filtro": {
+     "pasaaltos": 2500
+    },
+    "fundido": [
+     0.01,
+     0.9
+    ]
+   }
+  ],
+  "sala": {
+   "segundos": 0.7,
+   "mezcla": 0.12
+  }
+ },
+ {
+  "nombre": "choque_escudo",
+  "descripcion": "espada contra escudo de madera reforzado con metal",
+  "capas": [
+   {
+    "fuente": "kenney_impact:impactMetal_heavy_001"
+   },
+   {
+    "fuente": "kenney_impact:impactPlate_heavy_000",
+    "db": -2
+   },
+   {
+    "fuente": "kenney_impact:impactWood_heavy_000",
+    "db": -6,
+    "tono": -2
+   },
+   {
+    "fuente": "vcsl:bassdrum_hit_ff",
+    "recorte": [
+     0,
+     0.35
+    ],
+    "db": -18,
+    "fundido": [
+     0,
+     0.25
+    ]
+   },
+   {
+    "fuente": "vcsl:Anvil_Hit2_v2_rr1_Mid",
+    "db": -5,
+    "filtro": {
+     "pasaaltos": 1500
+    },
+    "fundido": [
+     0,
+     0.7
+    ]
+   }
+  ],
+  "sala": {
+   "segundos": 0.9,
+   "mezcla": 0.15
+  }
+ },
+ {
+  "nombre": "hechizo",
+  "descripcion": "lanzar un hechizo arcano",
+  "capas": [
+   {
+    "fuente": "vcsl:BellTree_Stroke_1_Mid",
+    "recorte": [
+     0,
+     2.2
+    ],
+    "db": -5,
+    "fundido": [
+     0.005,
+     0.8
+    ]
+   },
+   {
+    "ia": "Magic spell cast, shimmering sparkles and a whoosh, fantasy game sound effect",
+    "segundos": 3,
+    "semilla": 3,
+    "inicio": 0.08
+   },
+   {
+    "fuente": "vcsl:glass2_F#4_Fast_1_Decay",
+    "tono": 12,
+    "db": -10,
+    "inicio": 0.15,
+    "fundido": [
+     0.05,
+     1.0
+    ]
+   }
+  ],
+  "sala": {
+   "segundos": 1.6,
+   "mezcla": 0.25
+  }
+ },
+ {
+  "nombre": "pasos_piedra",
+  "descripcion": "cuatro pasos con botas en un pasillo de piedra",
+  "capas": [
+   {
+    "fuente": "kenney_impact:footstep_concrete_000",
+    "tono": 0
+   },
+   {
+    "fuente": "kenney_impact:footstep_concrete_002",
+    "tono": -1,
+    "inicio": 0.46,
+    "db": -1
+   },
+   {
+    "fuente": "kenney_impact:footstep_concrete_001",
+    "tono": -1,
+    "inicio": 0.93
+   },
+   {
+    "fuente": "kenney_impact:footstep_concrete_004",
+    "tono": 0,
+    "inicio": 1.38,
+    "db": -1
+   },
+   {
+    "fuente": "kenney_rpg:cloth1",
+    "db": -20,
+    "inicio": 0.1,
+    "filtro": {
+     "pasaaltos": 500
+    }
+   }
+  ],
+  "sala": {
+   "segundos": 1.3,
+   "mezcla": 0.28
+  },
+  "pasaaltos": 70
+ },
+ {
+  "nombre": "puerta_madera",
+  "descripcion": "abrir una puerta de madera vieja con pestillo",
+  "capas": [
+   {
+    "fuente": "kenney_rpg:metalLatch",
+    "db": -3
+   },
+   {
+    "fuente": "kenney_rpg:creak2",
+    "inicio": 0.18,
+    "tono": -4,
+    "db": -2
+   },
+   {
+    "fuente": "kenney_rpg:doorOpen_2",
+    "inicio": 0.22,
+    "tono": -1
+   },
+   {
+    "fuente": "kenney_rpg:creak1",
+    "inicio": 0.75,
+    "tono": -6,
+    "db": -8
+   }
+  ],
+  "sala": {
+   "segundos": 1.0,
+   "mezcla": 0.16
+  }
+ },
+ {
+  "nombre": "monedas",
+  "descripcion": "recoger un puñado de monedas de oro",
+  "capas": [
+   {
+    "fuente": "kenney_rpg:handleCoins"
+   },
+   {
+    "fuente": "kenney_rpg:handleCoins2",
+    "inicio": 0.42,
+    "tono": 2,
+    "db": -4
+   },
+   {
+    "fuente": "kenney_rpg:dropLeather",
+    "inicio": 0.7,
+    "db": -12,
+    "filtro": {
+     "pasaaltos": 200
+    }
+   }
+  ],
+  "sala": {
+   "segundos": 0.6,
+   "mezcla": 0.1
+  }
+ },
+ {
+  "nombre": "pocion",
+  "descripcion": "beber una poción curativa",
+  "capas": [
+   {
+    "fuente": "kenney_impact:impactGlass_light_000",
+    "db": -4
+   },
+   {
+    "ia": "Liquid bubbling inside a glass flask, magical potion bubbles",
+    "segundos": 2.5,
+    "semilla": 1,
+    "recorte": [
+     0.2,
+     1.2
+    ],
+    "inicio": 0.12,
+    "db": -8,
+    "filtro": {
+     "pasaaltos": 250
+    },
+    "fundido": [
+     0.1,
+     0.3
+    ]
+   },
+   {
+    "ia": "Person drinking from a glass bottle, gulping liquid",
+    "segundos": 2.5,
+    "semilla": 2,
+    "recorte": [
+     0.3,
+     1.4
+    ],
+    "inicio": 0.35,
+    "db": -2,
+    "fundido": [
+     0.05,
+     0.2
+    ]
+   },
+   {
+    "fuente": "vcsl:glass2_F#4_Fast_1_Decay",
+    "tono": 12,
+    "inicio": 1.4,
+    "db": -14,
+    "fundido": [
+     0.08,
+     0.8
+    ]
+   },
+   {
+    "fuente": "vcsl:BellTree_Stroke_3_Mid",
+    "recorte": [
+     0,
+     1.4
+    ],
+    "inicio": 1.45,
+    "db": -16,
+    "fundido": [
+     0.01,
+     0.6
+    ]
+   }
+  ],
+  "sala": {
+   "segundos": 1.0,
+   "mezcla": 0.15
+  }
+ },
+ {
+  "nombre": "flecha",
+  "descripcion": "disparo de arco: cuerda, vuelo e impacto en madera",
+  "capas": [
+   {
+    "fuente": "kenney_rpg:knifeSlice",
+    "tono": -5,
+    "db": -6,
+    "filtro": {
+     "pasabajos": 3000
+    }
+   },
+   {
+    "ia": "Arrow whoosh, an arrow flying fast past the listener",
+    "segundos": 1.5,
+    "semilla": 2,
+    "recorte": [
+     0.3,
+     0.75
+    ],
+    "inicio": 0.05,
+    "db": -6,
+    "filtro": {
+     "pasaaltos": 700,
+     "pasabajos": 7000
+    },
+    "fundido": [
+     0.15,
+     0.25
+    ]
+   },
+   {
+    "fuente": "kenney_impact:impactWood_heavy_001",
+    "inicio": 0.48
+   },
+   {
+    "fuente": "kenney_impact:impactPlank_medium_000",
+    "inicio": 0.49,
+    "db": -6,
+    "tono": 3
+   }
+  ],
+  "sala": {
+   "segundos": 0.8,
+   "mezcla": 0.12
+  }
+ },
+ {
+  "nombre": "impacto",
+  "descripcion": "golpe fuerte de maza o caída pesada",
+  "capas": [
+   {
+    "fuente": "kenney_impact:impactPunch_heavy_000",
+    "tono": -2
+   },
+   {
+    "fuente": "kenney_impact:impactMining_000",
+    "db": -3
+   },
+   {
+    "fuente": "vcsl:bassdrum_hit_ff",
+    "recorte": [
+     0,
+     1.2
+    ],
+    "db": -9,
+    "fundido": [
+     0,
+     0.7
+    ]
+   },
+   {
+    "fuente": "vsco:cymbal-crashshort_v1",
+    "db": -14,
+    "filtro": {
+     "pasaaltos": 2500
+    },
+    "fundido": [
+     0,
+     0.5
+    ]
+   }
+  ],
+  "sala": {
+   "segundos": 1.4,
+   "mezcla": 0.2
+  }
+ },
+ {
+  "nombre": "rugido",
+  "descripcion": "rugido de una bestia grande (dragón, troll)",
+  "capas": [
+   {
+    "ia": "Huge monster roar, deep growling dragon roar, aggressive creature",
+    "segundos": 3.5,
+    "semilla": 1,
+    "fundido": [
+     0.05,
+     0.6
+    ]
+   },
+   {
+    "ia": "Huge monster roar, deep growling dragon roar, aggressive creature",
+    "segundos": 3.5,
+    "semilla": 1,
+    "tono": -4,
+    "db": -5,
+    "fundido": [
+     0.05,
+     0.6
+    ],
+    "filtro": {
+     "pasabajos": 2500
+    }
+   },
+   {
+    "fuente": "vcsl:bassdrum_hit_ff",
+    "recorte": [
+     0,
+     1.6
+    ],
+    "db": -12,
+    "fundido": [
+     0,
+     1.0
+    ]
+   }
+  ],
+  "sala": {
+   "segundos": 1.8,
+   "mezcla": 0.22
+  }
+ }
+]

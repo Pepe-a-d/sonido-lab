@@ -1,0 +1,29 @@
+{
+ "nombre": "flecha",
+ "capas": [
+  {
+   "fuente": "kenney_rpg:knifeSlice",
+   "biblioteca": "Kenney RPG Audio (copia en GitHub del pack de kenney.nl)",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/ismetcabbar9-oss/kenney-audio-assets"
+  },
+  {
+   "fuente": "IA: \"Arrow whoosh, an arrow flying fast past the listener\" (semilla 2)",
+   "nombre": "Stable Audio 3 (Stability AI), generado en local",
+   "licencia": "Stability AI Community License",
+   "url": "https://stability.ai/license"
+  },
+  {
+   "fuente": "kenney_impact:impactWood_heavy_001",
+   "biblioteca": "Kenney Impact Sounds (copia en GitHub del pack de kenney.nl)",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/mge372585-png/kenney-audio-packs"
+  },
+  {
+   "fuente": "kenney_impact:impactPlank_medium_000",
+   "biblioteca": "Kenney Impact Sounds (copia en GitHub del pack de kenney.nl)",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/mge372585-png/kenney-audio-packs"
+  }
+ ]
+}

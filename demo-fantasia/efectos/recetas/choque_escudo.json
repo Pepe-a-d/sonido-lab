@@ -1,0 +1,45 @@
+{
+ "nombre": "choque_escudo",
+ "descripcion": "espada contra escudo de madera reforzado con metal",
+ "capas": [
+  {
+   "fuente": "kenney_impact:impactMetal_heavy_001"
+  },
+  {
+   "fuente": "kenney_impact:impactPlate_heavy_000",
+   "db": -2
+  },
+  {
+   "fuente": "kenney_impact:impactWood_heavy_000",
+   "db": -6,
+   "tono": -2
+  },
+  {
+   "fuente": "vcsl:bassdrum_hit_ff",
+   "recorte": [
+    0,
+    0.35
+   ],
+   "db": -18,
+   "fundido": [
+    0,
+    0.25
+   ]
+  },
+  {
+   "fuente": "vcsl:Anvil_Hit2_v2_rr1_Mid",
+   "db": -5,
+   "filtro": {
+    "pasaaltos": 1500
+   },
+   "fundido": [
+    0,
+    0.7
+   ]
+  }
+ ],
+ "sala": {
+  "segundos": 0.9,
+  "mezcla": 0.15
+ }
+}

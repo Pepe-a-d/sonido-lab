@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fantasía medieval: efectos y música realistas</title>
+<style>
+:root { color-scheme: dark; --fondo:#0f1016; --panel:#191b24; --borde:#2a2d3a; --texto:#e8e9ef; --suave:#9a9db0; --acento:#5ec8ff; --aviso:#ffb454; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--fondo); color:var(--texto); }
+main { max-width:1280px; margin:0 auto; padding:28px 20px 80px; }
+h1 { font-size:26px; margin:0 0 4px; }
+.sub { color:var(--suave); margin:0 0 20px; }
+.barra { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+button { font:inherit; background:var(--panel); color:var(--texto); border:1px solid var(--borde); border-radius:8px; padding:8px 14px; cursor:pointer; }
+button:hover { border-color:var(--acento); }
+section h3 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--suave); margin:26px 0 10px; }
+.rejilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:14px; }
+.tarjeta { background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+.tarjeta.sonando { border-color:var(--acento); box-shadow:0 0 0 1px var(--acento); }
+.tarjeta header { display:flex; align-items:center; gap:10px; }
+.tarjeta h2 { font-size:17px; margin:0; flex:1; }
+.tocar { width:40px; height:40px; border-radius:50%; padding:0; font-size:15px; background:var(--acento); color:#071018; border:none; }
+.etiqueta { font-size:11px; color:#071018; background:#7de0a8; border-radius:5px; padding:1px 7px; }
+kbd { font:12px ui-monospace, monospace; color:var(--suave); border:1px solid var(--borde); border-radius:5px; padding:1px 6px; }
+table { border-collapse:collapse; font-size:13px; }
+th { text-align:left; color:var(--suave); font-weight:500; padding:1px 12px 1px 0; white-space:nowrap; }
+.bandas { display:flex; height:18px; border-radius:5px; overflow:hidden; font-size:10px; }
+.banda { display:flex; align-items:center; justify-content:center; color:#071018; min-width:0; overflow:hidden; }
+.banda:nth-child(1) { background:#7c6cff; } .banda:nth-child(2) { background:#5ec8ff; }
+.banda:nth-child(3) { background:#7de0a8; } .banda:nth-child(4) { background:#ffd36e; }
+.fuentes { font-size:12px; opacity:.85; } .fuentes ul { margin:4px 0 0; padding-left:18px; }
+.avisos { margin:0; padding-left:18px; color:var(--aviso); font-size:13px; }
+img { width:100%; border-radius:6px; display:block; }
+.nota { font:inherit; font-size:14px; background:var(--fondo); color:var(--texto); border:1px solid var(--borde); border-radius:8px; padding:8px 10px; }
+.leyenda { color:var(--suave); font-size:13px; margin-top:28px; }
+#copiado { color:var(--acento); align-self:center; }
+#texto-copia { width:100%; font:13px ui-monospace, monospace; background:var(--panel); color:var(--texto); border:1px solid var(--acento); border-radius:8px; padding:10px; margin:-8px 0 18px; }
+</style></head>
+<body><main>
+<h1>Fantasía medieval: efectos y música realistas</h1>
+<p class="sub">Modo realista de sonido-lab: grabaciones CC0, orquesta grabada (VSCO 2 CE / VCSL) e IA local (Stable Audio 3). Toca cada sonido y deja un comentario.</p>
+<div class="barra">
+  <button id="todos">▶ Escuchar todos</button>
+  <button id="parar">■ Parar</button>
+  <button id="copiar">Copiar comentarios para Claude</button>
+  <span id="copiado" role="status"></span>
+</div>
+<textarea id="texto-copia" hidden rows="5" aria-label="Comentarios para copiar"></textarea>
+<section><h3>efectos</h3><div class="rejilla">
+<article class="tarjeta" data-nombre="choque_escudo">
+  <header><button class="tocar" aria-label="Reproducir choque_escudo">▶</button>
+    <h2>choque_escudo</h2><kbd>1</kbd></header>
+  <audio preload="auto" src="efectos/choque_escudo.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.367 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>RMS -21.19 dBFS</td></tr><tr><th>Tono</th><td>D2 → F2 (sube)</td></tr><tr><th>Brillo</th><td>402 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:69" title="graves (&lt;250 Hz): 69%">69%</span><span class="banda" style="flex:24" title="medios (250-2k): 24%">24%</span><span class="banda" style="flex:7" title="medios-agudos (2k-6k): 7%">7%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>kenney_impact:impactMetal_heavy_001 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_impact:impactPlate_heavy_000 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_impact:impactWood_heavy_000 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>vcsl:bassdrum_hit_ff · Versilian Community Sample Library (CC0-1.0)</li><li>vcsl:Anvil_Hit2_v2_rr1_Mid · Versilian Community Sample Library (CC0-1.0)</li></ul></details>
+  <a href="efectos/revision/choque_escudo.png" target="_blank"><img loading="lazy" src="efectos/revision/choque_escudo.png" alt="Espectrograma de choque_escudo"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="espada">
+  <header><button class="tocar" aria-label="Reproducir espada">▶</button>
+    <h2>espada</h2><kbd>2</kbd></header>
+  <audio preload="auto" src="efectos/espada.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.574 s</td></tr><tr><th>Pico</th><td>-1.3 dBFS</td></tr><tr><th>Sonoridad</th><td>-14.5 LUFS</td></tr><tr><th>Tono</th><td>B6 → E5 (baja)</td></tr><tr><th>Brillo</th><td>2756 Hz</td></tr><tr><th>Ataque</th><td>100 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:1" title="graves (&lt;250 Hz): 0%">0%</span><span class="banda" style="flex:45" title="medios (250-2k): 45%">45%</span><span class="banda" style="flex:44" title="medios-agudos (2k-6k): 44%">44%</span><span class="banda" style="flex:11" title="agudos (&gt;6k): 11%">11%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>kenney_rpg:drawKnife2 · Kenney RPG Audio (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_rpg:drawKnife3 · Kenney RPG Audio (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>vcsl:Anvil_Hit3_v1_rr1_Mid · Versilian Community Sample Library (CC0-1.0)</li></ul></details>
+  <a href="efectos/revision/espada.png" target="_blank"><img loading="lazy" src="efectos/revision/espada.png" alt="Espectrograma de espada"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="flecha">
+  <header><button class="tocar" aria-label="Reproducir flecha">▶</button>
+    <h2>flecha</h2><kbd>3</kbd></header>
+  <audio preload="auto" src="efectos/flecha.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.785 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>-14.3 LUFS</td></tr><tr><th>Tono</th><td>C7 → A#2 (baja)</td></tr><tr><th>Brillo</th><td>1144 Hz</td></tr><tr><th>Ataque</th><td>480 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:33" title="graves (&lt;250 Hz): 33%">33%</span><span class="banda" style="flex:55" title="medios (250-2k): 55%">55%</span><span class="banda" style="flex:12" title="medios-agudos (2k-6k): 12%">12%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>kenney_rpg:knifeSlice · Kenney RPG Audio (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>IA: &quot;Arrow whoosh, an arrow flying fast past the listener&quot; (semilla 2) · Stable Audio 3 (Stability AI), generado en local (Stability AI Community License)</li><li>kenney_impact:impactWood_heavy_001 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_impact:impactPlank_medium_000 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li></ul></details>
+  <a href="efectos/revision/flecha.png" target="_blank"><img loading="lazy" src="efectos/revision/flecha.png" alt="Espectrograma de flecha"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="hechizo">
+  <header><button class="tocar" aria-label="Reproducir hechizo">▶</button>
+    <h2>hechizo</h2><kbd>4</kbd></header>
+  <audio preload="auto" src="efectos/hechizo.mp3"></audio>
+  <table><tr><th>Duración</th><td>1.859 s</td></tr><tr><th>Pico</th><td>-1.5 dBFS</td></tr><tr><th>Sonoridad</th><td>-12.6 LUFS</td></tr><tr><th>Tono</th><td>D7 → F7 (sube)</td></tr><tr><th>Brillo</th><td>3946 Hz</td></tr><tr><th>Ataque</th><td>270 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:1" title="graves (&lt;250 Hz): 1%">1%</span><span class="banda" style="flex:5" title="medios (250-2k): 5%">5%</span><span class="banda" style="flex:81" title="medios-agudos (2k-6k): 81%">81%</span><span class="banda" style="flex:13" title="agudos (&gt;6k): 13%">13%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>vcsl:BellTree_Stroke_1_Mid · Versilian Community Sample Library (CC0-1.0)</li><li>IA: &quot;Magic spell cast, shimmering sparkles and a whoosh, fantasy game sound effect&quot; (semilla 3) · Stable Audio 3 (Stability AI), generado en local (Stability AI Community License)</li><li>vcsl:glass2_F#4_Fast_1_Decay · Versilian Community Sample Library (CC0-1.0)</li></ul></details>
+  <a href="efectos/revision/hechizo.png" target="_blank"><img loading="lazy" src="efectos/revision/hechizo.png" alt="Espectrograma de hechizo"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="impacto">
+  <header><button class="tocar" aria-label="Reproducir impacto">▶</button>
+    <h2>impacto</h2><kbd>5</kbd></header>
+  <audio preload="auto" src="efectos/impacto.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.927 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>-20.4 LUFS</td></tr><tr><th>Tono</th><td>A#1 → G1 (baja)</td></tr><tr><th>Brillo</th><td>135 Hz</td></tr><tr><th>Ataque</th><td>20 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:95" title="graves (&lt;250 Hz): 95%">95%</span><span class="banda" style="flex:4" title="medios (250-2k): 4%">4%</span><span class="banda" style="flex:1" title="medios-agudos (2k-6k): 0%">0%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>kenney_impact:impactPunch_heavy_000 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_impact:impactMining_000 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>vcsl:bassdrum_hit_ff · Versilian Community Sample Library (CC0-1.0)</li><li>vsco:cymbal-crashshort_v1 · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li></ul></details>
+  <a href="efectos/revision/impacto.png" target="_blank"><img loading="lazy" src="efectos/revision/impacto.png" alt="Espectrograma de impacto"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="monedas">
+  <header><button class="tocar" aria-label="Reproducir monedas">▶</button>
+    <h2>monedas</h2><kbd>6</kbd></header>
+  <audio preload="auto" src="efectos/monedas.mp3"></audio>
+  <table><tr><th>Duración</th><td>0.964 s</td></tr><tr><th>Pico</th><td>-1.3 dBFS</td></tr><tr><th>Sonoridad</th><td>-25.5 LUFS</td></tr><tr><th>Tono</th><td>D#8 → E3 (baja)</td></tr><tr><th>Brillo</th><td>4220 Hz</td></tr><tr><th>Ataque</th><td>100 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:1" title="graves (&lt;250 Hz): 1%">1%</span><span class="banda" style="flex:3" title="medios (250-2k): 3%">3%</span><span class="banda" style="flex:45" title="medios-agudos (2k-6k): 45%">45%</span><span class="banda" style="flex:51" title="agudos (&gt;6k): 51%">51%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>kenney_rpg:handleCoins · Kenney RPG Audio (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_rpg:handleCoins2 · Kenney RPG Audio (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_rpg:dropLeather · Kenney RPG Audio (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li></ul></details>
+  <a href="efectos/revision/monedas.png" target="_blank"><img loading="lazy" src="efectos/revision/monedas.png" alt="Espectrograma de monedas"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="pasos_piedra">
+  <header><button class="tocar" aria-label="Reproducir pasos_piedra">▶</button>
+    <h2>pasos_piedra</h2><kbd>7</kbd></header>
+  <audio preload="auto" src="efectos/pasos_piedra.mp3"></audio>
+  <table><tr><th>Duración</th><td>2.034 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>-23.6 LUFS</td></tr><tr><th>Tono</th><td>F#4 → F#4 (estable)</td></tr><tr><th>Brillo</th><td>430 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:43" title="graves (&lt;250 Hz): 43%">43%</span><span class="banda" style="flex:57" title="medios (250-2k): 57%">57%</span><span class="banda" style="flex:1" title="medios-agudos (2k-6k): 0%">0%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>kenney_impact:footstep_concrete_000 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_impact:footstep_concrete_002 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_impact:footstep_concrete_001 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_impact:footstep_concrete_004 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_rpg:cloth1 · Kenney RPG Audio (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li></ul></details>
+  <a href="efectos/revision/pasos_piedra.png" target="_blank"><img loading="lazy" src="efectos/revision/pasos_piedra.png" alt="Espectrograma de pasos_piedra"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="pocion">
+  <header><button class="tocar" aria-label="Reproducir pocion">▶</button>
+    <h2>pocion</h2><kbd>8</kbd></header>
+  <audio preload="auto" src="efectos/pocion.mp3"></audio>
+  <table><tr><th>Duración</th><td>2.187 s</td></tr><tr><th>Pico</th><td>-1.2 dBFS</td></tr><tr><th>Sonoridad</th><td>-18.6 LUFS</td></tr><tr><th>Tono</th><td>C#6 → F4 (baja)</td></tr><tr><th>Brillo</th><td>1295 Hz</td></tr><tr><th>Ataque</th><td>0 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:12" title="graves (&lt;250 Hz): 12%">12%</span><span class="banda" style="flex:67" title="medios (250-2k): 67%">67%</span><span class="banda" style="flex:20" title="medios-agudos (2k-6k): 20%">20%</span><span class="banda" style="flex:2" title="agudos (&gt;6k): 2%">2%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>kenney_impact:impactGlass_light_000 · Kenney Impact Sounds (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>IA: &quot;Liquid bubbling inside a glass flask, magical potion bubbles&quot; (semilla 1) · Stable Audio 3 (Stability AI), generado en local (Stability AI Community License)</li><li>IA: &quot;Person drinking from a glass bottle, gulping liquid&quot; (semilla 2) · Stable Audio 3 (Stability AI), generado en local (Stability AI Community License)</li><li>vcsl:glass2_F#4_Fast_1_Decay · Versilian Community Sample Library (CC0-1.0)</li><li>vcsl:BellTree_Stroke_3_Mid · Versilian Community Sample Library (CC0-1.0)</li></ul></details>
+  <a href="efectos/revision/pocion.png" target="_blank"><img loading="lazy" src="efectos/revision/pocion.png" alt="Espectrograma de pocion"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="puerta_madera">
+  <header><button class="tocar" aria-label="Reproducir puerta_madera">▶</button>
+    <h2>puerta_madera</h2><kbd>9</kbd></header>
+  <audio preload="auto" src="efectos/puerta_madera.mp3"></audio>
+  <table><tr><th>Duración</th><td>1.733 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>-20.4 LUFS</td></tr><tr><th>Tono</th><td>E8 → G#6 (baja)</td></tr><tr><th>Brillo</th><td>1440 Hz</td></tr><tr><th>Ataque</th><td>420 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:20" title="graves (&lt;250 Hz): 20%">20%</span><span class="banda" style="flex:58" title="medios (250-2k): 58%">58%</span><span class="banda" style="flex:20" title="medios-agudos (2k-6k): 20%">20%</span><span class="banda" style="flex:2" title="agudos (&gt;6k): 2%">2%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>kenney_rpg:metalLatch · Kenney RPG Audio (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_rpg:creak2 · Kenney RPG Audio (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_rpg:doorOpen_2 · Kenney RPG Audio (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li><li>kenney_rpg:creak1 · Kenney RPG Audio (copia en GitHub del pack de kenney.nl) (CC0-1.0)</li></ul></details>
+  <a href="efectos/revision/puerta_madera.png" target="_blank"><img loading="lazy" src="efectos/revision/puerta_madera.png" alt="Espectrograma de puerta_madera"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="rugido">
+  <header><button class="tocar" aria-label="Reproducir rugido">▶</button>
+    <h2>rugido</h2></header>
+  <audio preload="auto" src="efectos/rugido.mp3"></audio>
+  <table><tr><th>Duración</th><td>4.233 s</td></tr><tr><th>Pico</th><td>-1.0 dBFS</td></tr><tr><th>Sonoridad</th><td>-12.9 LUFS</td></tr><tr><th>Tono</th><td>F1 → A2 (sube)</td></tr><tr><th>Brillo</th><td>206 Hz</td></tr><tr><th>Ataque</th><td>1080 ms</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:68" title="graves (&lt;250 Hz): 68%">68%</span><span class="banda" style="flex:32" title="medios (250-2k): 32%">32%</span><span class="banda" style="flex:1" title="medios-agudos (2k-6k): 0%">0%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>IA: &quot;Huge monster roar, deep growling dragon roar, aggressive creature&quot; (semilla 1) · Stable Audio 3 (Stability AI), generado en local (Stability AI Community License)</li><li>IA: &quot;Huge monster roar, deep growling dragon roar, aggressive creature&quot; (semilla 1) · Stable Audio 3 (Stability AI), generado en local (Stability AI Community License)</li><li>vcsl:bassdrum_hit_ff · Versilian Community Sample Library (CC0-1.0)</li></ul></details>
+  <a href="efectos/revision/rugido.png" target="_blank"><img loading="lazy" src="efectos/revision/rugido.png" alt="Espectrograma de rugido"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article></div></section><section><h3>musica</h3><div class="rejilla">
+<article class="tarjeta" data-nombre="combate">
+  <header><button class="tocar" aria-label="Reproducir combate">▶</button>
+    <h2>combate</h2><span class="etiqueta">bucle</span></header>
+  <audio preload="auto" src="musica/combate.mp3" loop></audio>
+  <table><tr><th>Duración</th><td>60.0 s</td></tr><tr><th>Pico</th><td>-3.15 dBFS</td></tr><tr><th>Sonoridad</th><td>-16.1 LUFS</td></tr><tr><th>Brillo</th><td>584 Hz</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:41" title="graves (&lt;250 Hz): 41%">41%</span><span class="banda" style="flex:55" title="medios (250-2k): 55%">55%</span><span class="banda" style="flex:4" title="medios-agudos (2k-6k): 4%">4%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>violines_spic (violines:spic) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>chelos_spic (chelos:spic) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>contrabajo (contrabajo:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>trompas (trompas:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>trompetas (trompeta:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>trombones (trombon:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>tuba (tuba:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>timbales (timbales:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>percusion (percusión) · Versilian Community Sample Library (CC0-1.0)</li><li>percusion (percusión) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li></ul></details>
+  <a href="musica/revision/combate.png" target="_blank"><img loading="lazy" src="musica/revision/combate.png" alt="Espectrograma de combate"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article>
+<article class="tarjeta" data-nombre="exploracion">
+  <header><button class="tocar" aria-label="Reproducir exploracion">▶</button>
+    <h2>exploracion</h2><span class="etiqueta">bucle</span></header>
+  <audio preload="auto" src="musica/exploracion.mp3" loop></audio>
+  <table><tr><th>Duración</th><td>60.0 s</td></tr><tr><th>Pico</th><td>-1.55 dBFS</td></tr><tr><th>Sonoridad</th><td>-16.0 LUFS</td></tr><tr><th>Brillo</th><td>850 Hz</td></tr><tr><th>Formatos</th><td>mp3, ogg, wav</td></tr></table>
+  <div class="bandas" aria-label="Energía: graves, medios, medios-agudos, agudos"><span class="banda" style="flex:13" title="graves (&lt;250 Hz): 13%">13%</span><span class="banda" style="flex:83" title="medios (250-2k): 83%">83%</span><span class="banda" style="flex:4" title="medios-agudos (2k-6k): 4%">4%</span><span class="banda" style="flex:1" title="agudos (&gt;6k): 0%">0%</span></div>
+  
+  <details class="fuentes"><summary>Fuentes y licencias</summary><ul><li>arpa (arpa_celta:sus) · Versilian Community Sample Library (CC0-1.0)</li><li>flauta (flauta:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>oboe (oboe:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>violines (violines:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>violas (violas:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>chelos (chelos:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>contrabajo (contrabajo:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>trompas (trompas:sus) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li><li>campanas (campanas_mano:sus) · Versilian Community Sample Library (CC0-1.0)</li><li>percusion (percusión) · Versilian Community Sample Library (CC0-1.0)</li><li>percusion (percusión) · Versilian Studios Chamber Orchestra 2 Community Edition (CC0-1.0)</li></ul></details>
+  <a href="musica/revision/exploracion.png" target="_blank"><img loading="lazy" src="musica/revision/exploracion.png" alt="Espectrograma de exploracion"></a>
+  <input class="nota" placeholder="Comentario para Claude (p. ej. más grave, más corto)">
+</article></div></section>
+<p class="leyenda">Teclas 1–9: reproducir · Espacio: parar. Espectrograma: tiempo en horizontal, frecuencia en vertical (Hz),
+el color es la intensidad. Barras de energía: graves (&lt;250 Hz), medios, medios-agudos y agudos (&gt;6 kHz).</p>
+</main>
+<script>
+const tarjetas = [...document.querySelectorAll('.tarjeta')];
+let cola = [];
+function parar() { cola = []; tarjetas.forEach(t => { const a = t.querySelector('audio'); a.pause(); a.currentTime = 0; t.classList.remove('sonando'); }); }
+function tocar(t, alAcabar) {
+  parar(); const a = t.querySelector('audio'); t.classList.add('sonando');
+  a.onended = () => { t.classList.remove('sonando'); if (alAcabar) alAcabar(); };
+  a.play();
+}
+tarjetas.forEach(t => t.querySelector('.tocar').addEventListener('click', () => tocar(t)));
+document.getElementById('parar').onclick = parar;
+document.getElementById('todos').onclick = () => {
+  const lista = [...tarjetas];
+  const siguiente = () => { const t = lista.shift(); if (t) setTimeout(() => tocar(t, siguiente), 350); };
+  parar(); siguiente();
+};
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === ' ') { e.preventDefault(); parar(); }
+  const n = parseInt(e.key, 10); if (n >= 1 && n <= 9 && tarjetas[n - 1]) tocar(tarjetas[n - 1]);
+});
+const clave = 'sonido-lab:' + location.pathname;
+const guardadas = JSON.parse(localStorage.getItem(clave) || '{}');
+tarjetas.forEach(t => {
+  const i = t.querySelector('.nota'); i.value = guardadas[t.dataset.nombre] || '';
+  i.addEventListener('input', () => { guardadas[t.dataset.nombre] = i.value; localStorage.setItem(clave, JSON.stringify(guardadas)); });
+});
+document.getElementById('copiar').onclick = async () => {
+  const lineas = tarjetas.map(t => [t.dataset.nombre, t.querySelector('.nota').value.trim()]).filter(x => x[1]);
+  const texto = lineas.length ? 'Comentarios sobre los sonidos:\n' + lineas.map(([n, c]) => '- ' + n + ': ' + c).join('\n')
+                              : 'Todos los sonidos me valen.';
+  const estado = document.getElementById('copiado');
+  try { await navigator.clipboard.writeText(texto); estado.textContent = 'Copiado (' + lineas.length + ' comentarios)'; }
+  catch (e) {
+    const caja = document.getElementById('texto-copia'); caja.hidden = false; caja.value = texto; caja.focus(); caja.select();
+    estado.textContent = 'Cópialo del cuadro (Cmd/Ctrl+C)';
+  }
+};
+</script>
+</body></html>

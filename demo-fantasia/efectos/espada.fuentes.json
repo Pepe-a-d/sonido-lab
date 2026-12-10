@@ -1,0 +1,23 @@
+{
+ "nombre": "espada",
+ "capas": [
+  {
+   "fuente": "kenney_rpg:drawKnife2",
+   "biblioteca": "Kenney RPG Audio (copia en GitHub del pack de kenney.nl)",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/ismetcabbar9-oss/kenney-audio-assets"
+  },
+  {
+   "fuente": "kenney_rpg:drawKnife3",
+   "biblioteca": "Kenney RPG Audio (copia en GitHub del pack de kenney.nl)",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/ismetcabbar9-oss/kenney-audio-assets"
+  },
+  {
+   "fuente": "vcsl:Anvil_Hit3_v1_rr1_Mid",
+   "biblioteca": "Versilian Community Sample Library",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/sgossner/VCSL"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "nombre": "espada",
+ "descripcion": "desenvainar una espada de acero",
+ "capas": [
+  {
+   "fuente": "kenney_rpg:drawKnife2",
+   "tono": -3
+  },
+  {
+   "fuente": "kenney_rpg:drawKnife3",
+   "tono": 2,
+   "db": -9,
+   "inicio": 0.02,
+   "filtro": {
+    "pasaaltos": 2000
+   }
+  },
+  {
+   "fuente": "vcsl:Anvil_Hit3_v1_rr1_Mid",
+   "inicio": 0.3,
+   "tono": 12,
+   "db": -13,
+   "filtro": {
+    "pasaaltos": 2500
+   },
+   "fundido": [
+    0.01,
+    0.9
+   ]
+  }
+ ],
+ "sala": {
+  "segundos": 0.7,
+  "mezcla": 0.12
+ }
+}

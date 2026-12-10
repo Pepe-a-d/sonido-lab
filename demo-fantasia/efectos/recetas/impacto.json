@@ -1,0 +1,41 @@
+{
+ "nombre": "impacto",
+ "descripcion": "golpe fuerte de maza o caída pesada",
+ "capas": [
+  {
+   "fuente": "kenney_impact:impactPunch_heavy_000",
+   "tono": -2
+  },
+  {
+   "fuente": "kenney_impact:impactMining_000",
+   "db": -3
+  },
+  {
+   "fuente": "vcsl:bassdrum_hit_ff",
+   "recorte": [
+    0,
+    1.2
+   ],
+   "db": -9,
+   "fundido": [
+    0,
+    0.7
+   ]
+  },
+  {
+   "fuente": "vsco:cymbal-crashshort_v1",
+   "db": -14,
+   "filtro": {
+    "pasaaltos": 2500
+   },
+   "fundido": [
+    0,
+    0.5
+   ]
+  }
+ ],
+ "sala": {
+  "segundos": 1.4,
+  "mezcla": 0.2
+ }
+}

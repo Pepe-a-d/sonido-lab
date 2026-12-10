@@ -1,0 +1,29 @@
+{
+ "nombre": "puerta_madera",
+ "capas": [
+  {
+   "fuente": "kenney_rpg:metalLatch",
+   "biblioteca": "Kenney RPG Audio (copia en GitHub del pack de kenney.nl)",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/ismetcabbar9-oss/kenney-audio-assets"
+  },
+  {
+   "fuente": "kenney_rpg:creak2",
+   "biblioteca": "Kenney RPG Audio (copia en GitHub del pack de kenney.nl)",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/ismetcabbar9-oss/kenney-audio-assets"
+  },
+  {
+   "fuente": "kenney_rpg:doorOpen_2",
+   "biblioteca": "Kenney RPG Audio (copia en GitHub del pack de kenney.nl)",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/ismetcabbar9-oss/kenney-audio-assets"
+  },
+  {
+   "fuente": "kenney_rpg:creak1",
+   "biblioteca": "Kenney RPG Audio (copia en GitHub del pack de kenney.nl)",
+   "licencia": "CC0-1.0",
+   "url": "https://github.com/ismetcabbar9-oss/kenney-audio-assets"
+  }
+ ]
+}

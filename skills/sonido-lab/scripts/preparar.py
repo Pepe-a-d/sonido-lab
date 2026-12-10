@@ -3,6 +3,8 @@
 Uso:
   python3 preparar.py                 comprueba e instala lo que falte, sin preguntar
   python3 preparar.py --solo-comprobar
+  python3 preparar.py --realista      además: detecta el equipo, elige el modelo de IA que cabe
+                                      (Stable Audio 3) y lo instala, y baja los samples CC0
 
 Imprime al final un JSON con el estado. Si FluidSynth no se puede instalar, la música
 se genera igualmente en modo chip (8 bits), que no necesita nada.
@@ -83,10 +85,41 @@ def descargar_sf2():
         return None
 
 
+def preparar_realista(a):
+    """Modo realista: IA local según el equipo + samples CC0. Devuelve su estado."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "realista"))
+    import ia  # noqa: E402
+
+    print("\nModo realista: IA local")
+    plan = ia.elegir(ia.detectar(), a.motor, a.nivel)
+    ia.imprimir_plan(plan)
+    res = {"nivel": plan["nivel"], "motor": plan["motor"], "motivos": plan["motivos"]}
+    if plan["motor"] and not a.solo_comprobar:
+        try:
+            inst = ia.instalar(plan)
+            res.update(efectos=inst["efectos"]["dit"], musica=inst["musica"]["dit"], ocupa_gb=inst["ocupa_gb"])
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            res["error"] = f"no se pudo instalar la IA ({e}); el modo realista usará solo las bibliotecas CC0"
+            print("  " + res["error"])
+    if not a.solo_comprobar:
+        try:
+            res["entorno"] = str(ia.preparar_entorno_base())
+        except (Exception, SystemExit) as e:  # noqa: BLE001
+            res["entorno"] = f"no se pudo crear ({e}): la orquesta y disenar.py necesitan numpy, scipy y soundfile"
+        print("\nModo realista: samples CC0 (orquesta VSCO 2 CE, VCSL, Kenney)")
+        r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "realista" / "descargar.py")])
+        res["samples"] = "listos" if r.returncode == 0 else "fallaron (ver arriba)"
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--solo-comprobar", action="store_true")
+    ap.add_argument("--realista", action="store_true", help="instala también el modo realista")
+    ap.add_argument("--nivel", choices=["ninguno", "pequeño", "medio"], help="fuerza el nivel de IA")
+    ap.add_argument("--motor", choices=["mlx", "tflite", "tensorrt"], help="fuerza el motor de IA")
     a = ap.parse_args()
+    sys.stdout.reconfigure(line_buffering=True)  # que el orden se vea bien aunque la salida vaya a un archivo
 
     estado = {"sistema": SISTEMA, "python": platform.python_version()}
     for prog in ("ffmpeg", "fluidsynth"):
@@ -108,6 +141,8 @@ def main():
 
     estado["efectos"] = "listo" if estado["ffmpeg"] else "solo WAV (sin ffmpeg no hay MP3/OGG ni revisión)"
     estado["musica"] = "fluidsynth" if (estado["fluidsynth"] and estado["soundfont"]) else "chip (8 bits)"
+    if a.realista and estado["ffmpeg"]:
+        estado["realista"] = preparar_realista(a)
     print(json.dumps(estado, ensure_ascii=False, indent=2))
     if not estado["ffmpeg"]:
         print("Falta ffmpeg: instálalo a mano (https://ffmpeg.org/download.html) y vuelve a ejecutar esto.")
