@@ -152,7 +152,7 @@ document.addEventListener('keydown', e => {{
   if (e.key === ' ') {{ e.preventDefault(); parar(); }}
   const n = parseInt(e.key, 10); if (n >= 1 && n <= 9 && tarjetas[n - 1]) tocar(tarjetas[n - 1]);
 }});
-const clave = 'sonido-claude:' + location.pathname;
+const clave = 'sonido-lab:' + location.pathname;
 const guardadas = JSON.parse(localStorage.getItem(clave) || '{{}}');
 tarjetas.forEach(t => {{
   const i = t.querySelector('.nota'); i.value = guardadas[t.dataset.nombre] || '';
@@ -178,7 +178,7 @@ def main():
     ap.add_argument("carpetas", nargs="+")
     ap.add_argument("-o", "--salida", help="ruta del HTML (por defecto <primera carpeta>/index.html)")
     ap.add_argument("--titulo", default="Sonidos")
-    ap.add_argument("--subtitulo", default="Generados con sonido-claude. Escucha cada uno y deja un comentario si algo no te encaja.")
+    ap.add_argument("--subtitulo", default="Generados con sonido-lab. Escucha cada uno y deja un comentario si algo no te encaja.")
     a = ap.parse_args()
     salida = Path(a.salida) if a.salida else Path(a.carpetas[0]) / "index.html"
     base = salida.parent.resolve()

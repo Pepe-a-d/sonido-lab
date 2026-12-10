@@ -1,4 +1,4 @@
-"""Comprueba e instala lo que necesita sonido-claude: ffmpeg, FluidSynth y el SoundFont GeneralUser GS.
+"""Comprueba e instala lo que necesita sonido-lab: ffmpeg, FluidSynth y el SoundFont GeneralUser GS.
 
 Uso:
   python3 preparar.py                 comprueba e instala lo que falte, sin preguntar

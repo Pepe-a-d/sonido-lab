@@ -1,4 +1,4 @@
-"""Motor de efectos de sonido de sonido-claude.
+"""Motor de efectos de sonido de sonido-lab.
 
 Convierte recetas JSON (capas de osciladores con envolvente, deslizamiento de tono,
 arpegio, vibrato, filtro, distorsión, eco...) en archivos WAV, y opcionalmente MP3/OGG.

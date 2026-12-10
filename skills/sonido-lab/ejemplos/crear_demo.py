@@ -1,7 +1,7 @@
-"""Genera la demo completa de sonido-claude: efectos, música (FluidSynth y chip), revisión y página.
+"""Genera la demo completa de sonido-lab: efectos, música (FluidSynth y chip), revisión y página.
 
 Uso:
-  python3 ejemplos/crear_demo.py [carpeta]     (por defecto ./demo-sonido-claude)
+  python3 ejemplos/crear_demo.py [carpeta]     (por defecto ./demo-sonido-lab)
 """
 import subprocess
 import sys
@@ -21,7 +21,7 @@ def paso(*args):
 
 
 def main():
-    destino = Path(sys.argv[1] if len(sys.argv) > 1 else "demo-sonido-claude").resolve()
+    destino = Path(sys.argv[1] if len(sys.argv) > 1 else "demo-sonido-lab").resolve()
     efectos, musica = destino / "efectos", destino / "musica"
     paso(SCRIPTS / "preparar.py")
     paso(SCRIPTS / "efectos.py", "--preset", *EFECTOS, "-o", efectos, "--formatos", "wav,mp3,ogg")
@@ -31,7 +31,7 @@ def main():
          "--formatos", "wav,mp3")
     paso(SCRIPTS / "revisar.py", efectos, "--tipo", "efecto")
     paso(SCRIPTS / "revisar.py", musica, "--tipo", "musica")
-    paso(SCRIPTS / "demo.py", efectos, musica, "-o", destino / "index.html", "--titulo", "Demo de sonido-claude",
+    paso(SCRIPTS / "demo.py", efectos, musica, "-o", destino / "index.html", "--titulo", "Demo de sonido-lab",
          "--subtitulo", "12 efectos hechos con código y una pieza de 30 s compuesta en MIDI: con FluidSynth "
                         "(GeneralUser GS) y en modo chip de 8 bits.")
     print(f"\nAbre {destino / 'index.html'}")

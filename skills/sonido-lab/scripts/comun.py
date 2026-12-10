@@ -1,4 +1,4 @@
-"""Utilidades comunes de sonido-claude: WAV, ffmpeg, rutas y conversión.
+"""Utilidades comunes de sonido-lab: WAV, ffmpeg, rutas y conversión.
 
 Solo biblioteca estándar de Python (3.8+), para que funcione igual en Mac, Linux y Windows.
 """
@@ -25,7 +25,7 @@ def dir_cache():
         base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
     else:
         base = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
-    d = base / "sonido-claude"
+    d = base / "sonido-lab"
     d.mkdir(parents=True, exist_ok=True)
     return d
 

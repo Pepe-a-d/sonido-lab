@@ -1,4 +1,4 @@
-"""Notación de canciones de sonido-claude y escritor de MIDI (SMF tipo 1). Solo biblioteca estándar.
+"""Notación de canciones de sonido-lab y escritor de MIDI (SMF tipo 1). Solo biblioteca estándar.
 
 Una canción es un JSON con tempo, compás, pistas con partes y una forma (orden de secciones).
 La notación está explicada en references/musica.md. Resumen:

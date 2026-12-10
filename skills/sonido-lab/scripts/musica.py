@@ -1,4 +1,4 @@
-"""Música de sonido-claude: canción JSON -> MIDI -> WAV (FluidSynth + SoundFont, o modo chip) -> MP3/OGG.
+"""Música de sonido-lab: canción JSON -> MIDI -> WAV (FluidSynth + SoundFont, o modo chip) -> MP3/OGG.
 
 Uso:
   python3 musica.py cancion.json -o sonidos/musica --formatos wav,mp3

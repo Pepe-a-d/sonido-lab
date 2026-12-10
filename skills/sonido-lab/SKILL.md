@@ -1,9 +1,9 @@
 ---
-name: sonido-claude
+name: sonido-lab
 description: Genera efectos de sonido y música como archivos de audio (WAV, MP3, OGG) con herramientas gratuitas y sin MCP ni servicios de pago. Los efectos se sintetizan por código a partir de recetas JSON (estilo sfxr/ZzFX); la música se compone como partitura (notación propia → MIDI) y se renderiza con FluidSynth y el SoundFont GeneralUser GS, o en modo chip de 8 bits sin instalar nada. Como Claude no oye, cada sonido pasa por una revisión con ffmpeg (duración, pico, sonoridad, contorno de tono, reparto de energía y espectrograma que Claude mira) y se entrega con una página HTML para escucharlo y comentarlo. Úsalo siempre que el usuario quiera sonidos, efectos de sonido, SFX, música, banda sonora, jingle, melodía, bucle de música, sonidos para un juego, una app o un vídeo, un archivo MIDI o un "pitido", aunque no nombre este skill. También para retocar sonidos ya hechos con él ("más grave", "más corto", "menos chillón").
 ---
 
-# sonido-claude
+# sonido-lab
 
 Haces sonido sin oírlo. Por eso el método es siempre el mismo: **escribir → generar → medir y mirar → corregir → entregar con una página para que la persona escuche y opine**. Nunca entregues un sonido que no hayas revisado con `revisar.py` y cuyo espectrograma no hayas mirado.
 

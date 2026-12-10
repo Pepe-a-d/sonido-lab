@@ -1,4 +1,4 @@
-# sonido-claude
+# sonido-lab
 
 Skill para Claude Code que genera **efectos de sonido y música como archivos de audio** (WAV, MP3, OGG) con herramientas gratuitas: sin MCP, sin APIs de pago y sin `pip install`.
 
@@ -14,11 +14,11 @@ Solo necesita Python 3.8+ y ffmpeg. FluidSynth y el SoundFont son opcionales, y 
 En Claude Code:
 
 ```
-/plugin marketplace add Pepe-a-d/sonido-claude
-/plugin install sonido-claude@sonido-claude
+/plugin marketplace add Pepe-a-d/sonido-lab
+/plugin install sonido-lab@sonido-lab
 ```
 
-O a mano: copia `skills/sonido-claude` en `~/.claude/skills/`.
+O a mano: copia `skills/sonido-lab` en `~/.claude/skills/`.
 
 La primera vez, Claude ejecuta `scripts/preparar.py`, que instala ffmpeg y FluidSynth (con Homebrew en Mac, apt o dnf en Linux, y winget, choco o scoop en Windows) y descarga el SoundFont (~31 MB) a la caché del usuario.
 
@@ -35,10 +35,10 @@ Claude escribe las recetas o la partitura, las genera, las revisa con los espect
 También se pueden usar los scripts directamente:
 
 ```bash
-S=skills/sonido-claude/scripts
+S=skills/sonido-lab/scripts
 python3 $S/efectos.py --lista
 python3 $S/efectos.py --preset salto moneda -o sonidos/efectos --formatos wav,mp3
-python3 $S/musica.py skills/sonido-claude/ejemplos/cancion-demo.json -o sonidos/musica
+python3 $S/musica.py skills/sonido-lab/ejemplos/cancion-demo.json -o sonidos/musica
 python3 $S/revisar.py sonidos/efectos
 python3 $S/demo.py sonidos/efectos sonidos/musica -o sonidos/index.html
 ```
@@ -48,13 +48,13 @@ python3 $S/demo.py sonidos/efectos sonidos/musica -o sonidos/index.html
 [`demo/`](demo) tiene 12 efectos y una pieza de 30 s en dos versiones (FluidSynth y chip), con sus espectrogramas y la página `demo/index.html`. Se vuelve a generar con:
 
 ```bash
-python3 skills/sonido-claude/ejemplos/crear_demo.py demo
+python3 skills/sonido-lab/ejemplos/crear_demo.py demo
 ```
 
 ## Estructura
 
 ```
-skills/sonido-claude/
+skills/sonido-lab/
   SKILL.md               el método que sigue Claude
   references/            efectos.md, musica.md, revision.md
   scripts/               preparar, efectos, musica, midi, revisar, demo, comun + presets_efectos.json

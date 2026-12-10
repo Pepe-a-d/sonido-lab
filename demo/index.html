@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo de sonido-claude</title>
+<title>Demo de sonido-lab</title>
 <style>
 :root { color-scheme: dark; --fondo:#0f1016; --panel:#191b24; --borde:#2a2d3a; --texto:#e8e9ef; --suave:#9a9db0; --acento:#5ec8ff; --aviso:#ffb454; }
 * { box-sizing: border-box; }
@@ -34,7 +34,7 @@ img { width:100%; border-radius:6px; display:block; }
 #texto-copia { width:100%; font:13px ui-monospace, monospace; background:var(--panel); color:var(--texto); border:1px solid var(--acento); border-radius:8px; padding:10px; margin:-8px 0 18px; }
 </style></head>
 <body><main>
-<h1>Demo de sonido-claude</h1>
+<h1>Demo de sonido-lab</h1>
 <p class="sub">12 efectos hechos con código y una pieza de 30 s compuesta en MIDI: con FluidSynth (GeneralUser GS) y en modo chip de 8 bits.</p>
 <div class="barra">
   <button id="todos">▶ Escuchar todos</button>
@@ -208,7 +208,7 @@ document.addEventListener('keydown', e => {
   if (e.key === ' ') { e.preventDefault(); parar(); }
   const n = parseInt(e.key, 10); if (n >= 1 && n <= 9 && tarjetas[n - 1]) tocar(tarjetas[n - 1]);
 });
-const clave = 'sonido-claude:' + location.pathname;
+const clave = 'sonido-lab:' + location.pathname;
 const guardadas = JSON.parse(localStorage.getItem(clave) || '{}');
 tarjetas.forEach(t => {
   const i = t.querySelector('.nota'); i.value = guardadas[t.dataset.nombre] || '';
